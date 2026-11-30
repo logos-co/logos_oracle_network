@@ -1,87 +1,94 @@
 # oracle_register
 
-A SPEL program built with [spel-framework](https://github.com/logos-co/spel).
+LEZ contract handling the registration of oracle node sequencers. Registering stakes `LON_STAKE_AMOUNT` LON tokens
+(moved from the oracle node holding account to a vault PDA, using the LEZ token program).
 
-## Prerequisites
+Built with the [spel framework](https://github.com/logos-co/spel), see the [root README](../README.md) for the
+prerequisites and how to run a local LEZ.
 
-- Rust + [risc0 toolchain](https://dev.risczero.com/api/zkvm/install)
-- [LSSA wallet CLI](https://github.com/logos-blockchain/lssa) (`wallet` binary)
-- A running sequencer
+## Build
 
-## Quick Start
+* Build the guest binary: `make build`
+* Generate the idl: `spel generate-idl methods/guest/src/bin/oracle_register.rs > oracle_register-idl.json`
+* Generate the client code: `spel-client-gen --idl oracle_register-idl.json --out-dir ../oracle_register_client/src` (then update `../oracle_register_client/src/lib.rs` accordingly)
+
+### Build (experimental)
+
+With a target dir outside the repo: `export CARGO_TARGET_DIR=<TARGET_DIR>/oracle_register`, then:
+
+* Docker build: `make build`, then copy the binary where `make deploy` expects it:
+  * `cp -v $CARGO_TARGET_DIR/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin`
+* Faster dev build (no docker): `RISC0_USE_DOCKER=0 cargo build -j 8 --release`, then:
+  * `cp -v $CARGO_TARGET_DIR/riscv-guest/oracle_register-methods/oracle_register-guest/riscv32im-risc0-zkvm-elf/release/oracle_register.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin`
+* Full rebuild: `cargo clean && rm -rf methods/guest/target/ && docker builder prune -f && make build`
+
+## Setup: LEZ token program
+
+The contract stakes LON tokens, so the [LEZ token program](https://github.com/logos-blockchain/lez-programs/tree/main/docs/token)
+must be deployed and the LON token created first. From a clone of [lez-programs](https://github.com/logos-blockchain/lez-programs):
 
 ```bash
-# 1. Build the guest binary
-make build
-
-# 2. Generate the IDL (auto-extracts from #[lez_program] annotations)
-make idl
-
-# 3. Deploy to sequencer
-make deploy
-
-# 4. See available commands (auto-generated from your program)
-make cli ARGS="--help"
-
-# 5. Run an instruction (spel.toml provides IDL and binary paths)
-make cli ARGS="<command> --arg1 value1 --arg2 value2"
-
-# Dry run (no submission):
-make cli ARGS="--dry-run -- <command> --arg1 value1"
+git clone https://github.com/logos-blockchain/lez-programs.git && cd lez-programs
 ```
 
-## Make Targets
+Below, `<TOKEN_BIN>` is `programs/token/methods/guest/target/riscv32im-risc0-zkvm-elf/docker/token.bin`.
 
-| Target | Description |
-|--------|-------------|
-| `make all` | Full build: guest binary → IDL → FFI → UI scaffold → UI app |
-| `make build` | Build the guest binary (risc0) |
-| `make idl` | Generate IDL JSON from program source |
-| `make cli ARGS="..."` | Run the IDL-driven CLI |
-| `make deploy` | Deploy program to sequencer |
-| `make inspect` | Show ProgramId for built binary |
-| `make setup` | Create accounts via wallet |
-| `make status` | Show saved state and binary info |
-| `make clean` | Remove saved state |
-| `make ffi-gen` | Generate FFI Rust source from IDL |
-| `make ffi` | Build FFI shared library (.so) |
-| `make ui-gen` | Generate Qt/QML Basecamp module scaffold (first run, overwrites all) |
-| `make ui-regen` | Regenerate C++ backend + build files; keep hand-written `qml/Main.qml` |
-| `make ui-build` | Build the Qt/QML standalone preview app |
-| `make ui-run` | Run the standalone preview app |
-| `make install` | Install plugin to Basecamp plugins directory |
-| `make lgx` | Build a portable LGX archive for distribution |
-| `make lgx-sign` | Sign LGX with a dev key (`lgx keygen --name devkey` first) |
-| `python3 scripts/install_lgx.py <f.lgx>` | Direct install (bypasses Basecamp UI) |
+* Build: `cargo risczero build --manifest-path ./programs/token/methods/guest/Cargo.toml`
+* Deploy: `wallet deploy-program <TOKEN_BIN>`
+* Generate idl: `spel generate-idl programs/token/methods/guest/src/bin/token.rs > artifacts/token-idl.json`
+* Available commands: `spel --idl artifacts/token-idl.json --help`
+* Program id: `spel program-id <TOKEN_BIN>` (`--format json` to get `program_id_decimal`)
+* Create the LON token:
+  * create the accounts: `wallet account new public --label lon_token_def_account` && `wallet account new public --label lon_token_hold_account`
+  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> -- new-fungible-definition --name "LON" --total-supply 21000 --definition-target-account <LON_TOKEN_DEF_ACCOUNT> --holding-target-account <LON_HOLDING_ACCOUNT> --mint-authority none`
+* Inspect:
+  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <LON_HOLDING_ACCOUNT> --type TokenHolding`
+  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <LON_TOKEN_DEF_ACCOUNT> --type TokenDefinition`
+* Transfer (the recipient account must be initialized first):
+  * `wallet account new public --label for_transfer_1`
+  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> -- initialize-account --account-to-initialize <RECIPIENT_ACCOUNT> --definition-account <LON_TOKEN_DEF_ACCOUNT>`
+  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> -- transfer --sender <LON_HOLDING_ACCOUNT> --recipient <RECIPIENT_ACCOUNT> --amount-to-transfer 10`
+  * check: `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <RECIPIENT_ACCOUNT> --type TokenHolding`
 
-## Project Structure
+### Token program client generation
 
-```
-oracle_register/
-├── oracle_register_core/    # Shared types (used by guest + host)
-│   └── src/lib.rs
-├── oracle_register_ffi/     # C FFI cdylib (compiled to .so for Qt)
-│   ├── src/lib.rs        # includes generated/ at build time
-│   └── generated/        # populated by `make ffi-gen` (git-ignored)
-├── methods/
-│   └── guest/            # RISC Zero guest program (runs on-chain)
-│       └── src/bin/oracle_register.rs
-├── examples/             # CLI tools
-│   └── src/bin/
-│       ├── generate_idl.rs    # One-liner IDL generator
-│       └── oracle_register_cli.rs # Three-line CLI wrapper
-├── spel.toml                         # SPEL CLI config (IDL and binary paths)
-├── Makefile
-└── oracle_register-idl.json       # Auto-generated IDL
+The oracle_register e2e test uses a token program client generated by `spel-client-gen`
+([`oracle_register_client/tests/common/token_client.rs`](../oracle_register_client/tests/common/token_client.rs)).
+To regenerate it, from lez-programs (after generating `artifacts/token-idl.json`):
+
+```bash
+spel-client-gen --idl artifacts/token-idl.json --out-dir <TMP_DIR>
+cp -v <TMP_DIR>/token_client.rs <LON_REPO>/oracle_register_client/tests/common/token_client.rs
 ```
 
-## How It Works
+Note: the e2e test reads the token program binary from a path relative to `oracle_register_client` (`TOKEN_BIN` in
+[`oracle_register_client/tests/e2e.rs`](../oracle_register_client/tests/e2e.rs)), adjust it to your lez-programs clone.
 
-The `#[lez_program]` macro in your guest binary defines your on-chain program.
-The framework automatically:
+## Deploy
 
-1. **Generates an `Instruction` enum** from your function signatures
-2. **Generates an IDL** (Interface Description Language) describing your program
-3. **Provides a full CLI** for building, inspecting, and submitting transactions
+Requires a running LEZ and the token program deployed with the LON token created (see above).
 
-You write the program logic. The framework handles the rest.
+* `make deploy`
+
+## Manual testing
+
+* Initialize:
+  * `spel initialize --owner <LON_HOLDING_ACCOUNT> --token-program-id <TOKEN_PROGRAM_ID_DECIMAL>`
+    * token program id: `spel program-id <TOKEN_BIN> --format json` (use `program_id_decimal`, e.g. `1824305940,902834625,...`)
+    * owner: the LON holding account (owned by the token program). With spel v0.7, a `#[account(signer)]` account that is not owned yet (e.g. a fresh wallet account) is claimed by the program
+  * check: `spel pda register` then `spel inspect <REGISTER_PDA> --type RegisterState`
+* Register an oracle node:
+  * compute the vault PDA & its seed: `cd oracle_helper_1 && cargo run -- <ORACLE_KEY_HEX>`
+    * `<VAULT_PDA>` = "compute vault pda", `<VAULT_PDA_SEED_HEX>` = "vault pda seed bytes hex"
+  * `spel register --token-def-account <LON_TOKEN_DEF_ACCOUNT> --oracle-key <ORACLE_KEY_HEX> --from <LON_HOLDING_ACCOUNT> --to <VAULT_PDA> --pda-seed <VAULT_PDA_SEED_HEX>`
+    * `--oracle-key`: 32 bytes hex (e.g. `0000000000000000000000000000000000000000000000000000000000000001`)
+  * check the stake (`LON_STAKE_AMOUNT` LON moved from `--from` to the vault), from lez-programs:
+    * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <VAULT_PDA> --type TokenHolding`
+
+## E2E test
+
+Requires a running LEZ (see [root README](../README.md#e2e-tests)):
+
+```bash
+cd ../oracle_register_client && RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture
+```

@@ -1,87 +1,55 @@
 # oracle_prices
 
-A SPEL program built with [spel-framework](https://github.com/logos-co/spel).
+LEZ contract storing the oracle price feeds. Indexers submit price attestations per feed & round; an attestation stays
+pending until its dispute window (`DISPUTE_WINDOW_BLOCKS` blocks) is over and is then finalized as the last final price.
 
-## Prerequisites
+Built with the [spel framework](https://github.com/logos-co/spel), see the [root README](../README.md) for the
+prerequisites and how to run a local LEZ.
 
-- Rust + [risc0 toolchain](https://dev.risczero.com/api/zkvm/install)
-- [LSSA wallet CLI](https://github.com/logos-blockchain/lssa) (`wallet` binary)
-- A running sequencer
+## Build
 
-## Quick Start
+* Build the guest binary: `make build`
+* Generate the idl: `spel generate-idl methods/guest/src/bin/oracle_prices.rs > oracle_prices-idl.json`
+* Generate the client code: `spel-client-gen --idl oracle_prices-idl.json --out-dir ../oracle_prices_client/src` (then update `../oracle_prices_client/src/lib.rs` accordingly)
+
+### Build (experimental)
+
+With a target dir outside the repo: `export CARGO_TARGET_DIR=<TARGET_DIR>/oracle_prices`, then:
+
+* Docker build: `make build`, then copy the binary where `make deploy` expects it:
+  * `cp -v $CARGO_TARGET_DIR/riscv32im-risc0-zkvm-elf/docker/oracle_prices.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_prices.bin`
+* Faster dev build (no docker): `RISC0_USE_DOCKER=0 cargo build -j 8 --release`, then:
+  * `cp -v $CARGO_TARGET_DIR/riscv-guest/oracle_prices-methods/oracle_prices-guest/riscv32im-risc0-zkvm-elf/release/oracle_prices.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_prices.bin`
+* Full rebuild: `cargo clean && rm -rf methods/guest/target/ && docker builder prune -f && make build`
+
+## Deploy
+
+Requires a running LEZ.
+
+* `make deploy`
+
+## Manual testing
+
+* Initialize: `spel initialize`
+* Initialize a feed (feed id: hex64 or string <= 32 chars):
+  * `spel initialize-feed --feed-id manual_feed_1`
+* Submit an attestation (the price is pending until the dispute window is over):
+  * `spel submit-attestation --feed-id manual_feed_1 --round 1 --price 1000 --decimals 8 --confidence 4242 --set-hash <SET_HASH_HEX> --proposer-oracle-id <ORACLE_ID_HEX> --proposer-channel-id <CHANNEL_ID_HEX> --proposer-leaf-index 0 --proposer-membership-proof 0 --clock <CLOCK_ACCOUNT>`
+    * `--set-hash`, `--proposer-oracle-id`, `--proposer-channel-id`: 32 bytes hex (e.g. `0303...03`)
+    * `--clock`: LEZ clock account (`CLOCK_01_PROGRAM_ACCOUNT_ID`, e.g. `4BdcjoXkq786TMWcBGGHqcxeLYMZmn17rL4eM9ZyRWNU`)
+    * `--proposer-membership-proof`: not verified yet by the contract; spel cannot parse an empty `Vec<u8>` (`""`), so pass a dummy `0`
+* Finalize the attestation (after `DISPUTE_WINDOW_BLOCKS` blocks, otherwise rejected):
+  * `spel finalize-attestation --feed-id manual_feed_1 --round 1 --clock <CLOCK_ACCOUNT>`
+* Get the price (`pending` after submit, `last_final` after finalize):
+  * `spel pda feed_price --feed-id manual_feed_1` then `spel inspect <FEED_PRICE_PDA> --type FeedState`
+* Get the feeds:
+  * `spel pda oracle_prices_account` then `spel inspect <ORACLE_PRICES_PDA> --type OraclePricesState`
+* Note: `[u8; 32]` fields (feed_id, set_hash...) are displayed by `spel inspect` as account ids (`Public/...`)
+
+## E2E test
+
+Requires a running LEZ (see [root README](../README.md#e2e-tests)):
 
 ```bash
-# 1. Build the guest binary
-make build
-
-# 2. Generate the IDL (auto-extracts from #[lez_program] annotations)
-make idl
-
-# 3. Deploy to sequencer
-make deploy
-
-# 4. See available commands (auto-generated from your program)
-make cli ARGS="--help"
-
-# 5. Run an instruction (spel.toml provides IDL and binary paths)
-make cli ARGS="<command> --arg1 value1 --arg2 value2"
-
-# Dry run (no submission):
-make cli ARGS="--dry-run -- <command> --arg1 value1"
+cd ../oracle_prices_client && RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture
 ```
-
-## Make Targets
-
-| Target | Description |
-|--------|-------------|
-| `make all` | Full build: guest binary → IDL → FFI → UI scaffold → UI app |
-| `make build` | Build the guest binary (risc0) |
-| `make idl` | Generate IDL JSON from program source |
-| `make cli ARGS="..."` | Run the IDL-driven CLI |
-| `make deploy` | Deploy program to sequencer |
-| `make inspect` | Show ProgramId for built binary |
-| `make setup` | Create accounts via wallet |
-| `make status` | Show saved state and binary info |
-| `make clean` | Remove saved state |
-| `make ffi-gen` | Generate FFI Rust source from IDL |
-| `make ffi` | Build FFI shared library (.so) |
-| `make ui-gen` | Generate Qt/QML Basecamp module scaffold (first run, overwrites all) |
-| `make ui-regen` | Regenerate C++ backend + build files; keep hand-written `qml/Main.qml` |
-| `make ui-build` | Build the Qt/QML standalone preview app |
-| `make ui-run` | Run the standalone preview app |
-| `make install` | Install plugin to Basecamp plugins directory |
-| `make lgx` | Build a portable LGX archive for distribution |
-| `make lgx-sign` | Sign LGX with a dev key (`lgx keygen --name devkey` first) |
-| `python3 scripts/install_lgx.py <f.lgx>` | Direct install (bypasses Basecamp UI) |
-
-## Project Structure
-
-```
-oracle_prices/
-├── oracle_prices_core/    # Shared types (used by guest + host)
-│   └── src/lib.rs
-├── oracle_prices_ffi/     # C FFI cdylib (compiled to .so for Qt)
-│   ├── src/lib.rs        # includes generated/ at build time
-│   └── generated/        # populated by `make ffi-gen` (git-ignored)
-├── methods/
-│   └── guest/            # RISC Zero guest program (runs on-chain)
-│       └── src/bin/oracle_prices.rs
-├── examples/             # CLI tools
-│   └── src/bin/
-│       ├── generate_idl.rs    # One-liner IDL generator
-│       └── oracle_prices_cli.rs # Three-line CLI wrapper
-├── spel.toml                         # SPEL CLI config (IDL and binary paths)
-├── Makefile
-└── oracle_prices-idl.json       # Auto-generated IDL
-```
-
-## How It Works
-
-The `#[lez_program]` macro in your guest binary defines your on-chain program.
-The framework automatically:
-
-1. **Generates an `Instruction` enum** from your function signatures
-2. **Generates an IDL** (Interface Description Language) describing your program
-3. **Provides a full CLI** for building, inspecting, and submitting transactions
-
-You write the program logic. The framework handles the rest.
