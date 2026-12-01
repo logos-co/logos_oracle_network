@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths: &paths
-      - "oracle_node/Cargo.lock"
-      - "oracle_node/**/Cargo.toml"
+      - "**/Cargo.lock"
+      - "**/Cargo.toml"
       - "oracle_node/.cargo/audit.toml"
       - ".github/workflows/audit.yml"
   pull_request:
@@ -27,15 +27,23 @@ env:
 
 jobs:
   audit:
-    name: cargo audit (oracle_node)
+    name: cargo audit (${{ matrix.dir }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          - oracle_node
+          - oracle_prices
+          - oracle_prices/methods/guest
+          - oracle_prices_client
     defaults:
       run:
-        working-directory: oracle_node
+        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-audit
-      # Reads only Cargo.lock; ignore list (if any) goes in oracle_node/.cargo/audit.toml
+      # Reads only Cargo.lock; ignore list (if any) goes in <dir>/.cargo/audit.toml
       - run: cargo audit

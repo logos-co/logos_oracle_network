@@ -1,0 +1,177 @@
+name: oracle_prices
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "oracle_prices/**"
+      - "oracle_prices_client/**"
+      - "e2e_utils/**"
+      - ".github/workflows/oracle_prices.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # methods/build.rs would build the guest with the risc0 toolchain, the full guest build
+  # is done in oracle_prices_guest.yml
+  RISC0_SKIP_BUILD: 1
+
+jobs:
+  contract-fmt:
+    name: contract / cargo fmt
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          components: rustfmt
+          cache: false
+      - run: cargo fmt --check
+      - run: cargo fmt --check --manifest-path methods/guest/Cargo.toml
+
+  contract-clippy:
+    name: contract / cargo clippy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpcsclite-dev pkg-config protobuf-compiler
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          components: clippy
+          rust-src-dir: oracle_prices
+          build-warnings: warn
+          cache-key: clippy
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  contract-test:
+    name: contract / cargo test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpcsclite-dev pkg-config protobuf-compiler
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          rust-src-dir: oracle_prices
+          build-warnings: warn
+          cache-key: test
+      - run: cargo test --workspace --locked
+
+  contract-idl:
+    name: contract / idl up to date
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpcsclite-dev pkg-config protobuf-compiler
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          rust-src-dir: oracle_prices
+          build-warnings: warn
+          cache-key: idl
+      - run: cargo run --locked --bin generate_idl > "$RUNNER_TEMP/idl.json"
+      # The committed idl comes from `spel generate-idl`: compare content, not key order
+      # (generate_idl also emits an empty "errors" list that spel omits)
+      - name: Check committed idl
+        run: |
+          diff -u \
+            <(jq -S . oracle_prices-idl.json) \
+            <(jq -S 'if .errors == [] then del(.errors) else . end' "$RUNNER_TEMP/idl.json")
+
+  # Fast proxy for the full guest build (oracle_prices_guest.yml): build on the host target
+  contract-guest-check:
+    name: contract / guest check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices/methods/guest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          components: clippy
+          rust-src-dir: oracle_prices/methods/guest
+          build-warnings: warn
+          cache-key: guest-check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+
+  client-fmt:
+    name: client / cargo fmt
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices_client
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          components: rustfmt
+          cache: false
+      - run: cargo fmt --check
+
+  client-clippy:
+    name: client / cargo clippy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices_client
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpcsclite-dev pkg-config protobuf-compiler
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          components: clippy
+          rust-src-dir: oracle_prices_client
+          build-warnings: warn
+          cache-key: clippy
+      - run: cargo clippy --all-targets --locked -- -D warnings
+
+  client-test:
+    name: client / cargo test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_prices_client
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpcsclite-dev pkg-config protobuf-compiler
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          rust-src-dir: oracle_prices_client
+          build-warnings: warn
+          cache-key: test
+      # e2e tests are ignored without the e2e_lbc feature (need a running LEZ)
+      - run: cargo test --locked
