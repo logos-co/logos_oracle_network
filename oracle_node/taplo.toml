@@ -1,0 +1,11 @@
+# TOML formatting config for the oracle_node workspace (checked in CI with `taplo fmt --check`)
+include = [
+  "Cargo.toml",
+  "rust-toolchain.toml",
+  "taplo.toml",
+  "common/**/*.toml",
+  "indexer/**/*.toml",
+  "sequencer/**/*.toml",
+  "resources/**/*.toml",
+]
+exclude = ["logos-blockchain/**", "target/**"]

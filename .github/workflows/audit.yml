@@ -1,0 +1,41 @@
+name: cargo audit
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "oracle_node/Cargo.lock"
+      - "oracle_node/**/Cargo.toml"
+      - "oracle_node/.cargo/audit.toml"
+      - ".github/workflows/audit.yml"
+  pull_request:
+    paths: *paths
+  schedule:
+    # Daily, to catch newly published advisories without code changes
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  audit:
+    name: cargo audit (oracle_node)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oracle_node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-audit
+      # Reads only Cargo.lock; ignore list (if any) goes in oracle_node/.cargo/audit.toml
+      - run: cargo audit
