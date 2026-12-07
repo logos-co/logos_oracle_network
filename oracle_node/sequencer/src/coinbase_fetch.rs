@@ -172,6 +172,7 @@ mod tests {
 
     #[tokio::test]
     #[serial]
+    #[ignore = "requires network access"]
     async fn test_price_fetch() {
 
         const TEST_TIMEOUT: Duration = Duration::from_secs(20);

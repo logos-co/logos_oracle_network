@@ -1,87 +1,41 @@
 # swap_demo
 
-A SPEL program built with [spel-framework](https://github.com/logos-co/spel).
+Demo LEZ contract swapping tokens using the price feeds of the `oracle_prices` contract.
 
-## Prerequisites
+> **Note:** this contract is not yet updated to LEZ v0.2.4, the steps below may be outdated.
 
-- Rust + [risc0 toolchain](https://dev.risczero.com/api/zkvm/install)
-- [LSSA wallet CLI](https://github.com/logos-blockchain/lssa) (`wallet` binary)
-- A running sequencer
+Built with the [spel framework](https://github.com/logos-co/spel), see the [root README](../README.md) for the
+prerequisites and how to run a local LEZ.
 
-## Quick Start
+## Build
 
-```bash
-# 1. Build the guest binary
-make build
+* Build the guest binary: `make build`
+* Generate the idl: `spel generate-idl methods/guest/src/bin/swap_demo.rs > swap_demo-idl.json`
 
-# 2. Generate the IDL (auto-extracts from #[lez_program] annotations)
-make idl
+### Build (experimental)
 
-# 3. Deploy to sequencer
-make deploy
+With a target dir outside the repo: `export CARGO_TARGET_DIR=<TARGET_DIR>/swap_demo`, then:
 
-# 4. See available commands (auto-generated from your program)
-make cli ARGS="--help"
+* Docker build: `make build`, then copy the binary where `make deploy` expects it:
+  * `cp -v $CARGO_TARGET_DIR/riscv32im-risc0-zkvm-elf/docker/swap_demo.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/swap_demo.bin`
+* Faster dev build (no docker): `RISC0_USE_DOCKER=0 cargo build -j 8 --release`, then:
+  * `cp -v $CARGO_TARGET_DIR/riscv-guest/swap_demo-methods/swap_demo-guest/riscv32im-risc0-zkvm-elf/release/swap_demo.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/swap_demo.bin`
+* Full rebuild: `cargo clean && rm -rf methods/guest/target/ && docker builder prune -f && make build`
 
-# 5. Run an instruction (spel.toml provides IDL and binary paths)
-make cli ARGS="<command> --arg1 value1 --arg2 value2"
+## Deploy
 
-# Dry run (no submission):
-make cli ARGS="--dry-run -- <command> --arg1 value1"
-```
+Requires a running LEZ and the LEZ token program deployed with a token created
+(see [oracle_register setup](../oracle_register/README.md#setup-lez-token-program)).
 
-## Make Targets
+* `make deploy`
 
-| Target | Description |
-|--------|-------------|
-| `make all` | Full build: guest binary → IDL → FFI → UI scaffold → UI app |
-| `make build` | Build the guest binary (risc0) |
-| `make idl` | Generate IDL JSON from program source |
-| `make cli ARGS="..."` | Run the IDL-driven CLI |
-| `make deploy` | Deploy program to sequencer |
-| `make inspect` | Show ProgramId for built binary |
-| `make setup` | Create accounts via wallet |
-| `make status` | Show saved state and binary info |
-| `make clean` | Remove saved state |
-| `make ffi-gen` | Generate FFI Rust source from IDL |
-| `make ffi` | Build FFI shared library (.so) |
-| `make ui-gen` | Generate Qt/QML Basecamp module scaffold (first run, overwrites all) |
-| `make ui-regen` | Regenerate C++ backend + build files; keep hand-written `qml/Main.qml` |
-| `make ui-build` | Build the Qt/QML standalone preview app |
-| `make ui-run` | Run the standalone preview app |
-| `make install` | Install plugin to Basecamp plugins directory |
-| `make lgx` | Build a portable LGX archive for distribution |
-| `make lgx-sign` | Sign LGX with a dev key (`lgx keygen --name devkey` first) |
-| `python3 scripts/install_lgx.py <f.lgx>` | Direct install (bypasses Basecamp UI) |
+## Manual testing
 
-## Project Structure
-
-```
-swap_demo/
-├── swap_demo_core/    # Shared types (used by guest + host)
-│   └── src/lib.rs
-├── swap_demo_ffi/     # C FFI cdylib (compiled to .so for Qt)
-│   ├── src/lib.rs        # includes generated/ at build time
-│   └── generated/        # populated by `make ffi-gen` (git-ignored)
-├── methods/
-│   └── guest/            # RISC Zero guest program (runs on-chain)
-│       └── src/bin/swap_demo.rs
-├── examples/             # CLI tools
-│   └── src/bin/
-│       ├── generate_idl.rs    # One-liner IDL generator
-│       └── swap_demo_cli.rs # Three-line CLI wrapper
-├── spel.toml                         # SPEL CLI config (IDL and binary paths)
-├── Makefile
-└── swap_demo-idl.json       # Auto-generated IDL
-```
-
-## How It Works
-
-The `#[lez_program]` macro in your guest binary defines your on-chain program.
-The framework automatically:
-
-1. **Generates an `Instruction` enum** from your function signatures
-2. **Generates an IDL** (Interface Description Language) describing your program
-3. **Provides a full CLI** for building, inspecting, and submitting transactions
-
-You write the program logic. The framework handles the rest.
+* Initialize: `spel initialize --token-program-id <TOKEN_PROGRAM_ID_DECIMAL>`
+  * the token program id can be computed from its hex form: `cd ../oracle_node && cargo run -p common --example print_program_id -- <PROGRAM_ID_HEX>`
+  * TODO: find a better place for this helper
+* Initialize a pool:
+  * compute the pool PDA & its seed: `cargo run -p pda_seed_tool -- <TOKEN_DEF_ACCOUNT>`
+  * `spel initialize-pool --token-definition-account <TOKEN_DEF_ACCOUNT> --pool-pda-seed <POOL_PDA_SEED_HEX> --pool-account <POOL_ACCOUNT>`
+* Swap:
+  * `spel swap --amount 10 --to <RECIPIENT_ACCOUNT> ...` (see `spel swap --help` for the other arguments)

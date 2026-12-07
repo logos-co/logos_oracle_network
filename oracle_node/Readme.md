@@ -1,6 +1,8 @@
-### Resources
+# Oracle node
 
-* RFC:
-  * https://github.com/logos-co/logos-lips/blob/master/docs/anoncomms/raw/logos-oracle-zone.md
-* Testing scenarios (not implemented):
-  * https://app.notion.com/p/Logos-Oracle-File-3658f96fb65c805b8b31ed4e781a9e1c
+Off-chain LON oracle node (sequencer, indexer & shared code).
+
+See the [root README](../README.md):
+* [Specification](../README.md#specification)
+* [Architecture](../README.md#architecture)
+* [Oracle node: build, configuration & run](../README.md#oracle-node)
