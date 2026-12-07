@@ -98,12 +98,13 @@ jobs:
           cache-key: idl
       - run: cargo run --locked --bin generate_idl > "$RUNNER_TEMP/idl.json"
       # The committed idl comes from `spel generate-idl`: compare content, not key order
-      # (generate_idl also emits an empty "errors" list that spel omits)
+      # (generate_idl also emits empty lists, e.g. "errors" / "types", that spel omits)
       - name: Check committed idl
         run: |
+          normalize='with_entries(select(.value != []))'
           diff -u \
-            <(jq -S . oracle_prices-idl.json) \
-            <(jq -S 'if .errors == [] then del(.errors) else . end' "$RUNNER_TEMP/idl.json")
+            <(jq -S "$normalize" oracle_prices-idl.json) \
+            <(jq -S "$normalize" "$RUNNER_TEMP/idl.json")
 
   # Fast proxy for the full guest build (oracle_prices_guest.yml): build on the host target
   contract-guest-check:

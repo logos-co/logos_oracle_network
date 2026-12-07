@@ -1,0 +1,58 @@
+# Full (docker, reproducible) build of the oracle_register guest binary.
+# Slow, so only run when the guest (or code it depends on) changes.
+name: oracle_register guest
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "oracle_register/methods/guest/**"
+      - "oracle_register/oracle_register_core/**"
+      - ".github/workflows/oracle_register_guest.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_RISCZERO_VERSION: 3.0.6
+
+jobs:
+  guest-build:
+    name: guest build (make build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: oracle_register
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: stable
+          cache: false
+      - name: Cache risc0 toolchain
+        id: risc0-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.risc0
+          key: risc0-${{ runner.os }}-cargo-risczero-${{ env.CARGO_RISCZERO_VERSION }}
+      - name: Install risc0 toolchain
+        if: steps.risc0-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L https://risczero.com/install | bash
+          ~/.risc0/bin/rzup install cargo-risczero "$CARGO_RISCZERO_VERSION"
+      - run: echo "$HOME/.risc0/bin" >> "$GITHUB_PATH"
+      - run: make build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: oracle_register.bin
+          path: oracle_register/methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin
+          if-no-files-found: error

@@ -37,6 +37,11 @@ jobs:
           - oracle_prices
           - oracle_prices/methods/guest
           - oracle_prices_client
+          - oracle_register
+          - oracle_register/methods/guest
+          - oracle_register_client
+          - swap_demo
+          - swap_demo/methods/guest
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
