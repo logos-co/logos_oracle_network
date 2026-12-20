@@ -4,7 +4,11 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-serde = { version = "1.0", features = ["derive"] }
-borsh = "1.5"
-spel-framework = { git = "https://github.com/logos-co/spel.git", tag = "v0.7.0" }
+borsh = { version = "1.5", features = ["derive"] }
+# The inert #[message] / #[state] markers `spel generate-idl` reads from the source. Optional:
+# the generator finds them either way, and the guest never builds this crate.
+spel-attrs = { git = "https://github.com/logos-co/spel.git", rev = "2258072f167dbde78ce0d5566bcc5b06ed8b4675", optional = true }
 
+[features]
+# `cargo check --features idl` checks the markers compile.
+idl = ["dep:spel-attrs"]

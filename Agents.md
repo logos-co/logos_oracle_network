@@ -11,9 +11,9 @@ This is a monorepo for a LON implementation. It consists of an off-chain Oracle 
   - `indexer/` - Rust crate responsible for listening to on-chain events and indexing data.
   - `common/` - Rust crate to share some code between sequencer & indexer.
 - `oracle_register` - LEZ Contract handling the registration (and staking) of oracle node sequencers.
-- `oracle_register_client` - Rust crate (lib, auto-generated) to interact with oracle_register contract. Used by oracle_node.
+- `oracle_register_client` - Rust crate (lib, hand-written, LEZ v0.4.1) to interact with oracle_register contract. Used by oracle_node.
 - `oracle_prices` - LEZ Contract storing the pushed oracle price feeds (used by indexers).
-- `oracle_prices_client` - Rust crate (lib, auto-generated) to interact with oracle_prices contract. Used by oracle_node.
+- `oracle_prices_client` - Rust crate (lib, hand-written, LEZ v0.4.1) to interact with oracle_prices contract. Used by oracle_node.
 - `swap_demo` - Demo LEZ contract utilizing the prices.
 
 ## 🛠️ Commands & Workflows
@@ -33,29 +33,31 @@ Run all Cargo commands from inside the `/oracle_node` directory:
 
 Contracts dev: with the [Logos spel framework](https://github.com/logos-co/spel) and ran over the [Logos execution zone](https://github.com/logos-blockchain/logos-execution-zone).
 
-* oracle_register (in `oracle_register` folder)
+* oracle_register (in `oracle_register` folder) - spel v0.8.1 / LEZ v0.4.1 actor program; stakes LON with the lez-programs token program (branch `refactor/lez-v0.4.x`, `token_core` pinned to rev `1a549ea9`)
+  * Unit tests: `make test`
   * Compile: `make build`
-  * Generate idl: `spel generate-idl methods/guest/src/bin/oracle_register.rs > oracle_register-idl.json`
-  * Deploy (require a running LEZ): `make deploy`
-* oracle_prices (in `oracle_prices` folder)
+  * Generate idl: `make idl`
+  * Deploy + initialize (require a running LEZ v0.4.1 + token program): `./deploy.sh <FEE_PAYER> <OWNER> <TOKEN_PROGRAM> <LON_DEFINITION>`
+* oracle_prices (in `oracle_prices` folder) - spel v0.8.1 / LEZ v0.4.1 actor program (`lee_core` handler, no `#[lez_program]`)
+  * Unit tests: `make test`
   * Compile: `make build`
-  * Generate idl: `spel generate-idl methods/guest/src/bin/oracle_prices.rs > oracle_prices-idl.json`
-  * Deploy (require a running LEZ): `make deploy`
+  * Generate idl: `make idl` (`spel generate-idl`, from the `#[message]`/`#[state]` markers in `oracle_prices_core`)
+  * Deploy + initialize (require a running LEZ v0.4.1): `./deploy.sh <FEE_PAYER> [FEED_ID_HEX...]`
 * swap_demo (in `swap_demo` folder)
   * Compile: `make build`
   * Generate idl: `spel generate-idl methods/guest/src/bin/swap_demo.rs > swap_demo-idl.json`
   * Deploy (require a running LEZ): `make deploy`
 
 * Contracts e2e tests (require a running LEZ, do not run unless explicitly requested)
-  * Tests live in the client crates (`tests/e2e.rs`), shared helpers in `e2e_utils`
-  * oracle_register: `cd oracle_register_client && RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture`
-  * oracle_prices: `cd oracle_prices_client && RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture`
+  * Tests live in the client crates (`tests/e2e.rs`)
+  * oracle_register: `cd oracle_register_client && LEE_WALLET_HOME_DIR=... ORACLE_REGISTER_FEE_PAYER=... ORACLE_REGISTER_TOKEN_PROGRAM=... RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture` (program deployed first; address read from `oracle_register/spel.toml` or `ORACLE_REGISTER_PROGRAM`)
+  * oracle_prices: `cd oracle_prices_client && LEE_WALLET_HOME_DIR=... ORACLE_PRICES_FEE_PAYER=... RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture` (program deployed first; address read from `oracle_prices/spel.toml` or `ORACLE_PRICES_PROGRAM`)
 
 ### LEZ Smart Contracts client
 
-Spel framework can generate contract client code automatically:
-* oracle_register: `cd oracle_register && spel-client-gen --idl oracle_register-idl.json --out-dir ../oracle_register_client/src`. Update `../oracle_register_client/src/lib.rs` accordingly.
-* oracle_prices: `cd oracle_prices && spel-client-gen --idl oracle_prices-idl.json --out-dir ../oracle_prices_client/src`. Update `../oracle_prices_client/src/lib.rs` accordingly.
+spel v0.8 has no client generator for actor programs: the clients are hand-written (messages/state from the contract core crates):
+* oracle_register: `oracle_register_client` (examples: `initialize`, `register`)
+* oracle_prices: `oracle_prices_client` (example: `initialize`)
 
 ## 🦀 Rust Workspace (`oracle_node`) Guidelines
 - **Toolchain:** Use stable Rust (unless specified otherwise).

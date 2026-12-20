@@ -10,7 +10,6 @@ use std::collections::HashSet;
 use std::time::Duration;
 use anyhow::Context;
 // third-party
-use spel_framework::serde_json;
 use tokio::sync::{mpsc, watch};
 use tokio::task::JoinSet;
 use tokio_util::sync::CancellationToken;

@@ -1,4 +1,4 @@
-use rs_merkle::{Hasher, MerkleTree};
+use rs_merkle::Hasher;
 use tiny_keccak::{Hasher as KeccakHasher, Keccak};
 
 #[derive(Clone, Debug)]

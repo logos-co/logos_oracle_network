@@ -1,0 +1,24 @@
+[package]
+name = "oracle_register-guest"
+version = "0.1.0"
+edition = "2021"
+# The risc0 guest toolchain's rustc: dependencies resolve to versions that support it.
+rust-version = "1.88"
+
+# Its own workspace: the guest builds for the zkVM with the risc0 toolchain.
+[workspace]
+resolver = "3"
+
+[profile.release]
+debug = 0
+strip = "symbols"
+
+[[bin]]
+name = "oracle_register"
+path = "src/bin/oracle_register.rs"
+
+[dependencies]
+lee_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1" }
+oracle_register_program = { path = "../oracle_register_program" }
+# 3.1: every 3.0 release is yanked.
+risc0-zkvm = { version = "3.1", default-features = false }

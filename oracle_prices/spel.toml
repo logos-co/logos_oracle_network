@@ -1,3 +1,11 @@
-[program]
-idl = "oracle_prices-idl.json"
-binary = "methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_prices.bin"
+# oracle_prices: a spel project. Paths are relative to this file.
+#
+# `address` is the program's header account, which `spel deploy` prints. It isn't derivable
+# from the binary, and every deploy creates a new one; `spel deploy` records it here, and
+# `spel upgrade` keeps it.
+
+[programs.oracle_prices]
+address = "9UaKMHUsG3Mi6zpnn3Trjw72KVJPkmZsvSMCkLWStEBN"
+idl    = "oracle_prices-idl.json"
+binary = "guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_prices.bin"
+core   = "oracle_prices_core"

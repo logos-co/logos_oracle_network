@@ -8,9 +8,12 @@ pub const TREE_CAPACITY: usize = 1 << TREE_DEPTH;
 // Note: struct array sizes are literals (not TREE_DEPTH / TREE_CAPACITY) because `spel generate-idl`
 //       cannot resolve consts (array size would be 0 in the IDL)
 const _: () = assert!(TREE_DEPTH == 10, "update OracleMerkleTree array sizes");
-const _: () = assert!(TREE_CAPACITY == 1024, "update RegisterState::registered array size");
+const _: () = assert!(
+    TREE_CAPACITY == 1024,
+    "update RegisterState::registered array size"
+);
 
-#[derive(Debug, Clone, BorshSerialize, BorshDeserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, BorshSerialize, BorshDeserialize)]
 /// A lightweight Incremental Merkle Tree
 pub struct OracleMerkleTree {
     /// Caches the right-most nodes at each level of the tree.
@@ -29,8 +32,8 @@ impl OracleMerkleTree {
         let mut zero_hashes = [[0u8; 32]; TREE_DEPTH];
         let mut current_zero = [0u8; 32];
         // Pre-compute the zero hashes for each level of the tree
-        for level in 0..TREE_DEPTH {
-            zero_hashes[level] = current_zero;
+        for zero_hash in zero_hashes.iter_mut() {
+            *zero_hash = current_zero;
             current_zero = hash_nodes(&current_zero, &current_zero);
         }
         Self {
@@ -52,7 +55,7 @@ impl OracleMerkleTree {
 
         // Bubble up the tree
         for level in 0..TREE_DEPTH {
-            if index % 2 == 0 {
+            if index.is_multiple_of(2) {
                 // We are a left child. Store ourselves in the frontier.
                 self.filled_subtrees[level] = current_node;
 
@@ -62,7 +65,7 @@ impl OracleMerkleTree {
                 let mut root_index = index;
 
                 for l in level..TREE_DEPTH {
-                    if root_index % 2 == 0 {
+                    if root_index.is_multiple_of(2) {
                         root = hash_nodes(&root, &self.zero_hashes[l]);
                     } else {
                         root = hash_nodes(&self.filled_subtrees[l], &root);
@@ -96,6 +99,11 @@ impl OracleMerkleTree {
     pub fn len(&self) -> usize {
         self.next_index as usize
     }
+
+    /// Returns true if no oracle is registered.
+    pub fn is_empty(&self) -> bool {
+        self.next_index == 0
+    }
 }
 
 fn hash_nodes(left: &[u8; 32], right: &[u8; 32]) -> [u8; 32] {
@@ -117,11 +125,11 @@ impl Default for OracleMerkleTree {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::rs_merkle_utils::Keccak256Algorithm;
     use rs_merkle::{
         // Hasher,
-        MerkleTree
+        MerkleTree,
     };
-    use crate::rs_merkle_utils::Keccak256Algorithm;
     // use tiny_keccak::{Hasher as _, Keccak};
 
     /*
@@ -205,7 +213,8 @@ mod tests {
 
             assert_eq!(
                 imt.current_root, reference_root,
-                "Root mismatch at insertion step {}", i
+                "Root mismatch at insertion step {}",
+                i
             );
         }
     }
@@ -227,7 +236,8 @@ mod tests {
                 let reference_root = compute_reference_root(&inserted_leaves);
                 assert_eq!(
                     imt.current_root, reference_root,
-                    "Root mismatch at power-of-two size {}", count
+                    "Root mismatch at power-of-two size {}",
+                    count
                 );
             }
         }

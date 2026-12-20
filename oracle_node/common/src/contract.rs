@@ -1,64 +1,32 @@
 use serde::{Deserialize, Serialize};
 
+/// `oracle_prices` contract info (indexer). Accounts are base58 (LEZ account ids).
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct PricesContractInfo {
-    #[serde(with = "hex_u32_8")]
-    pub oracle_prices_program_id: [u32; 8],
+    /// Address of the deployed `oracle_prices` program (its header account, printed by `spel deploy`)
+    #[serde(with = "bs58_32_bytes")]
+    pub oracle_prices_program: [u8; 32],
+    /// A funded public account of the wallet, paying the transaction fees
+    #[serde(with = "bs58_32_bytes")]
+    pub fee_payer: [u8; 32],
 }
 
+/// `oracle_register` contract info (sequencer & indexer).
+///
+/// Accounts are base58 (LEZ account ids).
+/// Note: the registry PDA and the stake vault are derived from the program address, the token
+/// program and the LON token definition are read from the registry state.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct RegisterContractInfo {
-    #[serde(with = "hex_u32_8")]
-    pub oracle_register_program_id: [u32; 8],
-    // #[serde(with = "hex_32_bytes")]
-    // pub oracle_node_id: [u8; 32],
+    /// Address of the deployed `oracle_register` program (its header account, printed by `spel deploy`)
     #[serde(with = "bs58_32_bytes")]
-    pub oracle_register_account: [u8; 32],
+    pub oracle_register_program: [u8; 32],
+    /// A LON holding of the wallet (signs), funding the stake when the oracle node registers
     #[serde(with = "bs58_32_bytes")]
     pub oracle_node_funding_account: [u8; 32],
+    /// A funded public account of the wallet, paying the transaction fees
     #[serde(with = "bs58_32_bytes")]
-    pub token_definition_account: [u8; 32],
-}
-
-pub mod hex_u32_8 {
-
-    use serde::{Deserialize, Deserializer, Serializer};
-
-    // Converts [u32; 8] -> 32 bytes -> hex string
-    pub fn serialize<S>(array: &[u32; 8], serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: Serializer,
-    {
-        let mut bytes = [0u8; 32];
-        for (i, &val) in array.iter().enumerate() {
-            bytes[i * 4..(i + 1) * 4].copy_from_slice(&val.to_be_bytes());
-        }
-        let hex_string = hex::encode(bytes);
-        serializer.serialize_str(&hex_string)
-    }
-
-    // Converts hex string -> 32 bytes -> [u32; 8]
-    pub fn deserialize<'de, D>(deserializer: D) -> Result<[u32; 8], D::Error>
-    where
-        D: Deserializer<'de>,
-    {
-        let s: String = Deserialize::deserialize(deserializer)?;
-        // TODO: Remove this?
-        let clean_s = s.strip_prefix("0x").unwrap_or(&s);
-        let decoded = hex::decode(clean_s).map_err(serde::de::Error::custom)?;
-
-        if decoded.len() != 32 {
-            return Err(serde::de::Error::custom(
-                "Hex string must represent exactly 32 bytes (64 hex characters)",
-            ));
-        }
-
-        let mut array = [0u32; 8];
-        for (i, chunk) in decoded.chunks_exact(4).enumerate() {
-            array[i] = u32::from_le_bytes(chunk.try_into().unwrap());
-        }
-        Ok(array)
-    }
+    pub fee_payer: [u8; 32],
 }
 
 pub mod hex_32_bytes {

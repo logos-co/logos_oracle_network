@@ -1,0 +1,17 @@
+[package]
+name = "oracle_register_program"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Without the `host` feature: the guest builds this crate too.
+lee_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1" }
+oracle_register_core = { path = "../oracle_register_core" }
+# The LEZ token program (lez-programs, LEZ v0.4.1): the stake is a LON token transfer.
+# Same revision as the token program deployed on the LEZ v0.4.1 testnet (DEPLOYMENTS.md).
+token_core = { git = "https://github.com/logos-blockchain/lez-programs.git", rev = "1a549ea9ef0044ca08f8b4926b85b28bdaf93010" }
+borsh = { version = "1.5", features = ["derive"] }
+
+[dev-dependencies]
+# `host` derives `Debug` and `PartialEq` on `Response`, for assertions.
+lee_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1", features = ["host"] }

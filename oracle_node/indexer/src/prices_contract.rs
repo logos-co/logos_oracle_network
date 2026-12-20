@@ -1,14 +1,14 @@
-use anyhow::{anyhow, Context};
+use anyhow::Context;
+use tracing::debug;
 // third-party - LEZ
-use wallet::WalletCore;
-use clock_core::CLOCK_01_PROGRAM_ACCOUNT_ID;
-use spel_framework::prelude::{seed_from_str, AccountId, ProgramId, compute_pda_multi, ToSeed};
+use lee_core::account::AccountId;
+use oracle_prices_client::{OraclePricesClient, Wallet};
 // internal
 use common::{run_lez, PricesContractInfo};
-use oracle_prices_client::{compute_feed_price_pda, FinalizeAttestationAccounts, OraclePricesClient,
-                           SubmitAttestationAccounts};
 use crate::indexer::lon::AttestationSubmission;
 
+/// Submit an attestation to the oracle_prices contract (the feed must be initialized)
+/// Note: returns once the transaction is sent (not included)
 pub async fn submit_attestation(pc_info: &PricesContractInfo, submission: &AttestationSubmission) -> anyhow::Result<()> {
     // LEZ calls are not Send - see run_lez doc
     let (pc_info, submission) = (pc_info.clone(), submission.clone());
@@ -17,36 +17,29 @@ pub async fn submit_attestation(pc_info: &PricesContractInfo, submission: &Attes
 
 async fn submit_attestation_(pc_info: &PricesContractInfo, submission: &AttestationSubmission) -> anyhow::Result<()> {
 
-    let wallet_core = WalletCore::from_env()
-        .await
-        .context("Getting wallet accounts from env")?;
-    let client = OraclePricesClient::new(&wallet_core, pc_info.oracle_prices_program_id);
+    let wallet = Wallet::from_env().context("Getting wallet accounts from env")?;
+    let client = prices_client(&wallet, pc_info);
 
-    let feed_id: [u8; 32] = submission.feed_id.as_slice().try_into()?;
-    let accounts = SubmitAttestationAccounts {
-        feed_price: compute_feed_price_pda(&pc_info.oracle_prices_program_id, &feed_id),
-        clock: CLOCK_01_PROGRAM_ACCOUNT_ID,
+    let attestation = oracle_prices_client::AttestationSubmission {
+        feed_id: submission.feed_id.as_slice().try_into()?,
+        round: submission.round.try_into()?,
+        price: submission.price.try_into()?,
+        confidence: submission.confidence.try_into()?,
+        set_hash: submission.set_hash.as_slice().try_into()?,
+        proposer_oracle_id: submission.proposer_oracle_id.as_slice().try_into()?,
+        proposer_channel_id: submission.proposer_channel_id.as_slice().try_into()?,
+        proposer_leaf_index: submission.proposer_leaf_index,
+        proposer_membership_proof: submission.proposer_membership_proof.clone(),
+        decimals: submission.decimals,
     };
 
-    client.submit_attestation(accounts,
-                              feed_id,
-                              submission.round.try_into()?,
-                              submission.price.try_into()?,
-                              submission.confidence.try_into()?,
-                              submission.set_hash.as_slice().try_into()?,
-                              submission.proposer_oracle_id.as_slice().try_into()?,
-                              submission.proposer_channel_id.as_slice().try_into()?,
-                              submission.proposer_leaf_index,
-                              submission.proposer_membership_proof.clone(),
-                              submission.decimals,
-    )
-        .await
-        .map_err(|err| anyhow!(err))?;
-
+    let hash = client.submit_attestation(attestation).await?;
+    debug!("submit_attestation tx: {}", hash);
     Ok(())
 }
 
 /// Finalize the pending attestation (feed_id, round) - dispute window must be over
+/// Note: returns once the transaction is sent (not included)
 pub async fn finalize_attestation(pc_info: &PricesContractInfo, feed_id: &[u8], round: i64) -> anyhow::Result<()> {
     // LEZ calls are not Send - see run_lez doc
     let (pc_info, feed_id) = (pc_info.clone(), feed_id.to_vec());
@@ -55,20 +48,20 @@ pub async fn finalize_attestation(pc_info: &PricesContractInfo, feed_id: &[u8], 
 
 async fn finalize_attestation_(pc_info: &PricesContractInfo, feed_id: &[u8], round: i64) -> anyhow::Result<()> {
 
-    let wallet_core = WalletCore::from_env()
-        .await
-        .context("Getting wallet accounts from env")?;
-    let client = OraclePricesClient::new(&wallet_core, pc_info.oracle_prices_program_id);
+    let wallet = Wallet::from_env().context("Getting wallet accounts from env")?;
+    let client = prices_client(&wallet, pc_info);
 
-    let feed_id: [u8; 32] = feed_id.try_into()?;
-    let accounts = FinalizeAttestationAccounts {
-        feed_price: compute_feed_price_pda(&pc_info.oracle_prices_program_id, &feed_id),
-        clock: CLOCK_01_PROGRAM_ACCOUNT_ID,
-    };
-
-    client.finalize_attestation(accounts, feed_id, round.try_into()?)
-        .await
-        .map_err(|err| anyhow!(err))?;
-
+    let hash = client
+        .finalize_attestation(feed_id.try_into()?, round.try_into()?)
+        .await?;
+    debug!("finalize_attestation tx: {}", hash);
     Ok(())
+}
+
+fn prices_client<'w>(wallet: &'w Wallet, pc_info: &PricesContractInfo) -> OraclePricesClient<'w> {
+    OraclePricesClient::new(
+        wallet,
+        AccountId::new(pc_info.oracle_prices_program),
+        AccountId::new(pc_info.fee_payer),
+    )
 }

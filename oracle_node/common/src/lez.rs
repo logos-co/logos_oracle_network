@@ -2,7 +2,7 @@ use std::future::Future;
 
 /// Run a LEZ call (wallet / contract client) so it can be used inside a spawned task
 ///
-/// Why: with LEZ v0.2.4, some `WalletCore` methods (`get_account_public`, `get_accounts_nonces`, used
+/// Why: some LEZ `WalletCore` methods (first seen with LEZ v0.2.4: `get_account_public`, `get_accounts_nonces`, used
 /// by every spel generated contract client) return futures that rustc cannot prove `Send`
 /// (they use an async closure taking a `&SequencerClient`, see rust-lang/rust#110338).
 /// As a result, any task awaiting a contract client call cannot be passed to `tokio::spawn`
