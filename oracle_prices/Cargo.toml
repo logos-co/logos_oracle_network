@@ -1,11 +1,5 @@
 [workspace]
-members = [
-    "oracle_prices_core",
-    "oracle_prices_ffi",
-    "methods",
-    "examples",
-]
-exclude = [
-    "methods/guest",
-]
+members = ["oracle_prices_core", "oracle_prices_program"]
+# The guest builds for the zkVM with its own toolchain: `make build`.
+exclude = ["guest"]
 resolver = "2"

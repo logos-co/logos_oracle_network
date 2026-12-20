@@ -4,11 +4,15 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-serde = { version = "1.0", features = ["derive"] }
 borsh = { version = "1.5", features = ["derive"] }
 tiny-keccak = { version = "2.0.2", features = ["keccak"] }
-spel-framework-macros = { git = "https://github.com/logos-co/spel.git", tag = "v0.7.0", package = "spel-framework-macros" }
-rs_merkle = "1.4"
+# The inert #[message] / #[state] markers `spel generate-idl` reads from the source. Optional:
+# the generator finds them either way, and the guest never builds this crate.
+spel-attrs = { git = "https://github.com/logos-co/spel.git", rev = "2258072f167dbde78ce0d5566bcc5b06ed8b4675", optional = true }
+
+[features]
+# `cargo check --features idl` checks the markers compile.
+idl = ["dep:spel-attrs"]
 
 [dev-dependencies]
-# rs_merkle = "1.4"
+rs_merkle = "1.4"

@@ -1,94 +1,91 @@
 # oracle_register
 
-LEZ contract handling the registration of oracle node sequencers. Registering stakes `LON_STAKE_AMOUNT` LON tokens
-(moved from the oracle node holding account to a vault PDA, using the LEZ token program).
+LEZ actor program handling the registration of oracle node sequencers. Registering stakes
+`LON_STAKE_AMOUNT` LON tokens: they move from a LON holding of the oracle node to a vault PDA of
+the program, through the LEZ token program. Scaffolded with `spel init` (spel v0.8.1, LEZ v0.4.1).
 
-Built with the [spel framework](https://github.com/logos-co/spel), see the [root README](../README.md) for the
-prerequisites and how to run a local LEZ.
+| path | contents |
+| --- | --- |
+| `oracle_register_core/` | the `Message` enum, the `RegisterState` type and the oracle merkle tree (`imt.rs`), shared by the program and clients |
+| `oracle_register_program/` | the handler: one message for one actor, plus actor address helpers |
+| `guest/` | the zkVM binary that runs the handler |
+| `spel.toml` | the program's IDL, binary, core crate and (after deploying) address |
 
-## Build
+The Rust client is `../oracle_register_client` (hand-written: spel v0.8 has no client generator).
 
-* Build the guest binary: `make build`
-* Generate the idl: `spel generate-idl methods/guest/src/bin/oracle_register.rs > oracle_register-idl.json`
-* Generate the client code: `spel-client-gen --idl oracle_register-idl.json --out-dir ../oracle_register_client/src` (then update `../oracle_register_client/src/lib.rs` accordingly)
+## Actors
 
-### Build (experimental)
+- **registry**: public PDA of the program, seed `b"oracle_register"` (zero-padded): a
+  `RegisterState` (owner, token program, LON definition, merkle tree of the registered oracle
+  keys).
+  - `initialize`: creates it (once). The owner signs.
+  - `register --oracle-key <KEY> --funding-holding <HOLDING>`: adds the key to the merkle tree,
+    creates the oracle's vault (seeded `InitializeHolding` to the token program) and moves the
+    stake from the funding holding to it (`Transfer`, with the funding holding's grant: it signs).
+- **vault** (one per oracle key): public PDA of the program, seed
+  `keccak256(b"oracle_register_vault" ‖ oracle_key)`, a LON holding at the token program.
 
-With a target dir outside the repo: `export CARGO_TARGET_DIR=<TARGET_DIR>/oracle_register`, then:
+## Token program
 
-* Docker build: `make build`, then copy the binary where `make deploy` expects it:
-  * `cp -v $CARGO_TARGET_DIR/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin`
-* Faster dev build (no docker): `RISC0_USE_DOCKER=0 cargo build -j 8 --release`, then:
-  * `cp -v $CARGO_TARGET_DIR/riscv-guest/oracle_register-methods/oracle_register-guest/riscv32im-risc0-zkvm-elf/release/oracle_register.bin methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin`
-* Full rebuild: `cargo clean && rm -rf methods/guest/target/ && docker builder prune -f && make build`
+The stake uses the lez-programs token program for LEZ v0.4.1: branch `refactor/lez-v0.4.x` of
+[lez-programs](https://github.com/logos-blockchain/lez-programs) (`token_core` is pinned to
+`1a549ea9`, the revision deployed on the v0.4.1 testnet, see its `DEPLOYMENTS.md`).
 
-## Setup: LEZ token program
-
-The contract stakes LON tokens, so the [LEZ token program](https://github.com/logos-blockchain/lez-programs/tree/main/docs/token)
-must be deployed and the LON token created first. From a clone of [lez-programs](https://github.com/logos-blockchain/lez-programs):
-
-```bash
-git clone https://github.com/logos-blockchain/lez-programs.git && cd lez-programs
-```
-
-Below, `<TOKEN_BIN>` is `programs/token/methods/guest/target/riscv32im-risc0-zkvm-elf/docker/token.bin`.
-
-* Build: `cargo risczero build --manifest-path ./programs/token/methods/guest/Cargo.toml`
-* Deploy: `wallet deploy-program <TOKEN_BIN>`
-* Generate idl: `spel generate-idl programs/token/methods/guest/src/bin/token.rs > artifacts/token-idl.json`
-* Available commands: `spel --idl artifacts/token-idl.json --help`
-* Program id: `spel program-id <TOKEN_BIN>` (`--format json` to get `program_id_decimal`)
-* Create the LON token:
-  * create the accounts: `wallet account new public --label lon_token_def_account` && `wallet account new public --label lon_token_hold_account`
-  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> -- new-fungible-definition --name "LON" --total-supply 21000 --definition-target-account <LON_TOKEN_DEF_ACCOUNT> --holding-target-account <LON_HOLDING_ACCOUNT> --mint-authority none`
-* Inspect:
-  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <LON_HOLDING_ACCOUNT> --type TokenHolding`
-  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <LON_TOKEN_DEF_ACCOUNT> --type TokenDefinition`
-* Transfer (the recipient account must be initialized first):
-  * `wallet account new public --label for_transfer_1`
-  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> -- initialize-account --account-to-initialize <RECIPIENT_ACCOUNT> --definition-account <LON_TOKEN_DEF_ACCOUNT>`
-  * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> -- transfer --sender <LON_HOLDING_ACCOUNT> --recipient <RECIPIENT_ACCOUNT> --amount-to-transfer 10`
-  * check: `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <RECIPIENT_ACCOUNT> --type TokenHolding`
-
-### Token program client generation
-
-The oracle_register e2e test uses a token program client generated by `spel-client-gen`
-([`oracle_register_client/tests/common/token_client.rs`](../oracle_register_client/tests/common/token_client.rs)).
-To regenerate it, from lez-programs (after generating `artifacts/token-idl.json`):
+On a local LEZ, from the lez-programs folder (`<PAYER>` is a funded account of the wallet, see the
+[root README](../README.md#run-a-local-lez-v041)):
 
 ```bash
-spel-client-gen --idl artifacts/token-idl.json --out-dir <TMP_DIR>
-cp -v <TMP_DIR>/token_client.rs <LON_REPO>/oracle_register_client/tests/common/token_client.rs
+# Build & deploy the token program: prints <TOKEN_PROGRAM>
+make build-programs PROGRAMS="token"
+spel deploy target/guest/token.bin --fee-payer <PAYER>
+
+# Create the LON token: 2 fresh accounts, the definition and the holding of the initial supply
+wallet account new public --label lon_def      # prints <LON_DEFINITION>
+wallet account new public --label lon_holder
+spel --idl artifacts/token-idl.json --program <TOKEN_PROGRAM> --fee-payer <PAYER> \
+  send --root lon_def --signer lon_def --signer lon_holder -- \
+  new-definition --name LON --total-supply 21000 --mint-authority <PAYER> --holding lon_holder
 ```
 
-Note: the e2e test reads the token program binary from a path relative to `oracle_register_client` (`TOKEN_BIN` in
-[`oracle_register_client/tests/e2e.rs`](../oracle_register_client/tests/e2e.rs)), adjust it to your lez-programs clone.
+- `--root`: the account receiving the message, here the one that becomes the LON definition.
+- `--signer`: the definition and the holding must both sign.
+- `--mint-authority`: without it the supply is fixed. The e2e test mints LON as its fee payer, so
+  both must be the same account.
+- add `--dry-run` before the `--` to print the transaction without sending it.
 
-## Deploy
+The account id of `lon_holder` (not its label) can then be used as `<FUNDING_HOLDING>` to register an
+oracle node. The e2e test
+(`../oracle_register_client/tests/e2e.rs`) creates a LON token itself when the registry is not
+initialized.
 
-Requires a running LEZ and the token program deployed with the LON token created (see above).
-
-* `make deploy`
-
-## Manual testing
-
-* Initialize:
-  * `spel initialize --owner <LON_HOLDING_ACCOUNT> --token-program-id <TOKEN_PROGRAM_ID_DECIMAL>`
-    * token program id: `spel program-id <TOKEN_BIN> --format json` (use `program_id_decimal`, e.g. `1824305940,902834625,...`)
-    * owner: the LON holding account (owned by the token program). With spel v0.7, a `#[account(signer)]` account that is not owned yet (e.g. a fresh wallet account) is claimed by the program
-  * check: `spel pda register` then `spel inspect <REGISTER_PDA> --type RegisterState`
-* Register an oracle node:
-  * compute the vault PDA & its seed: `cd oracle_helper_1 && cargo run -- <ORACLE_KEY_HEX>`
-    * `<VAULT_PDA>` = "compute vault pda", `<VAULT_PDA_SEED_HEX>` = "vault pda seed bytes hex"
-  * `spel register --token-def-account <LON_TOKEN_DEF_ACCOUNT> --oracle-key <ORACLE_KEY_HEX> --from <LON_HOLDING_ACCOUNT> --to <VAULT_PDA> --pda-seed <VAULT_PDA_SEED_HEX>`
-    * `--oracle-key`: 32 bytes hex (e.g. `0000000000000000000000000000000000000000000000000000000000000001`)
-  * check the stake (`LON_STAKE_AMOUNT` LON moved from `--from` to the vault), from lez-programs:
-    * `spel --idl artifacts/token-idl.json -p <TOKEN_BIN> inspect <VAULT_PDA> --type TokenHolding`
-
-## E2E test
-
-Requires a running LEZ (see [root README](../README.md#e2e-tests)):
+## Build, generate the IDL, deploy
 
 ```bash
-cd ../oracle_register_client && RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture
+make test                       # host unit tests (core + handler)
+make build                      # guest binary; needs the risc0 toolchain (rzup) and Docker
+make idl                        # spel generate-idl (markers in oracle_register_core)
+./deploy.sh <FEE_PAYER> <OWNER> <TOKEN_PROGRAM> <LON_DEFINITION>   # spel deploy + initialize
 ```
+
+`spel deploy` prints the program's address and records it in `spel.toml`. The registry must be
+initialized through the client (`cargo run --example initialize` in
+`../oracle_register_client`): `spel send` can't target a fresh PDA root.
+
+## Register an oracle node
+
+```bash
+cd ../oracle_register_client
+cargo run --example register -- <PROGRAM_ADDRESS> <FEE_PAYER> <ORACLE_KEY_HEX> <FUNDING_HOLDING>
+```
+
+`<FUNDING_HOLDING>` is a LON holding of the wallet with at least `LON_STAKE_AMOUNT` LON. The
+oracle_node sequencer does the same at startup (`register_contract_config.toml`).
+
+Inspect: `spel inspect <REGISTRY_PDA>@oracle_register`.
+
+## Changing the program
+
+- Messages and state are Borsh: add new message variants at the end, never reorder or edit
+  existing ones, since a variant's position is its tag.
+- After a change, `make build idl`, then `spel upgrade --fee-payer <account>`: the new code
+  goes to the address in `spel.toml`, and the state stays.

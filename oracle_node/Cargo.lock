@@ -28,16 +28,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aead"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
-dependencies = [
- "crypto-common 0.2.2",
- "inout 0.2.2",
-]
-
-[[package]]
 name = "aes"
 version = "0.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -49,28 +39,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "aes"
-version = "0.9.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
-dependencies = [
- "cipher 0.5.2",
- "cpubits",
- "cpufeatures 0.3.0",
-]
-
-[[package]]
 name = "aes-gcm"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
 dependencies = [
- "aead 0.5.2",
- "aes 0.8.4",
+ "aead",
+ "aes",
  "cipher 0.4.4",
- "ctr 0.9.2",
+ "ctr",
  "ghash",
  "subtle",
+ "zeroize",
 ]
 
 [[package]]
@@ -176,7 +156,7 @@ dependencies = [
  "c-kzg",
  "derive_more",
  "either",
- "k256 0.13.4",
+ "k256",
  "once_cell",
  "rand 0.8.7",
  "secp256k1 0.30.0",
@@ -289,7 +269,7 @@ dependencies = [
  "alloy-primitives",
  "alloy-rlp",
  "borsh 1.8.0",
- "k256 0.13.4",
+ "k256",
  "serde",
  "thiserror 2.0.19",
 ]
@@ -456,7 +436,7 @@ dependencies = [
  "hashbrown 0.17.1",
  "indexmap 2.14.0",
  "itoa",
- "k256 0.13.4",
+ "k256",
  "keccak-asm",
  "paste",
  "proptest",
@@ -729,8 +709,8 @@ dependencies = [
  "async-trait",
  "auto_impl",
  "either",
- "elliptic-curve 0.13.8",
- "k256 0.13.4",
+ "elliptic-curve",
+ "k256",
  "thiserror 2.0.19",
 ]
 
@@ -745,7 +725,7 @@ dependencies = [
  "alloy-primitives",
  "alloy-signer",
  "async-trait",
- "k256 0.13.4",
+ "k256",
  "rand 0.8.7",
  "thiserror 2.0.19",
 ]
@@ -931,17 +911,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "amm_core"
-version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
-dependencies = [
- "borsh 1.8.0",
- "lee_core",
- "risc0-zkvm",
- "serde",
-]
-
-[[package]]
 name = "android_system_properties"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1022,12 +991,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "arbitrary-int"
+version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ab387a0c4143b4fd3804e193946e78c8ab16cf26c5fde2048e4ac3d618c3b64"
+
+[[package]]
 name = "archery"
 version = "1.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "70e0a5f99dfebb87bb342d0f53bb92c81842e100bbb915223e38349580e5441d"
 dependencies = [
  "triomphe",
+]
+
+[[package]]
+name = "argon2"
+version = "0.5.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c3610892ee6e0cbce8ae2700349fcf8f98adb0dbfbee85aec3c9179d29cc072"
+dependencies = [
+ "base64ct",
+ "blake2",
+ "cpufeatures 0.2.17",
+ "password-hash",
+ "zeroize",
 ]
 
 [[package]]
@@ -1086,7 +1074,7 @@ dependencies = [
  "ark-poly",
  "ark-serialize 0.5.0",
  "ark-std 0.5.0",
- "educe",
+ "educe 0.6.0",
  "fnv",
  "hashbrown 0.15.5",
  "itertools 0.13.0",
@@ -1146,7 +1134,7 @@ dependencies = [
  "ark-std 0.5.0",
  "arrayvec",
  "digest 0.10.7",
- "educe",
+ "educe 0.6.0",
  "itertools 0.13.0",
  "num-bigint",
  "num-traits",
@@ -1165,7 +1153,7 @@ dependencies = [
  "ark-serialize 0.6.0",
  "ark-std 0.6.0",
  "digest 0.10.7",
- "educe",
+ "educe 0.6.0",
  "num-bigint",
  "num-traits",
  "zeroize",
@@ -1287,7 +1275,7 @@ dependencies = [
  "ark-ff 0.5.0",
  "ark-serialize 0.5.0",
  "ark-std 0.5.0",
- "educe",
+ "educe 0.6.0",
  "fnv",
  "hashbrown 0.15.5",
 ]
@@ -1302,7 +1290,7 @@ dependencies = [
  "ark-ff 0.5.0",
  "ark-relations",
  "ark-std 0.5.0",
- "educe",
+ "educe 0.6.0",
  "num-bigint",
  "num-integer",
  "num-traits",
@@ -1443,6 +1431,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "array-const-fn-init"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
+
+[[package]]
 name = "arraydeque"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1513,16 +1507,6 @@ checksum = "47e4f2b81832e72834d7518d8487a0396a28cc408186a2e8854c0f98011faf12"
 dependencies = [
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "associated_token_account_core"
-version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
-dependencies = [
- "lee_core",
- "risc0-zkvm",
- "serde",
 ]
 
 [[package]]
@@ -1685,14 +1669,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "authenticated_transfer_core"
-version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
-dependencies = [
- "serde",
-]
-
-[[package]]
 name = "auto_impl"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1739,7 +1715,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "edca88bc138befd0323b20752846e6587272d3b03b0343c8ea28a6f819e6e71f"
 dependencies = [
  "async-trait",
- "axum-core",
+ "axum-core 0.4.5",
  "bytes",
  "futures-util",
  "http 1.4.2",
@@ -1748,13 +1724,45 @@ dependencies = [
  "hyper",
  "hyper-util",
  "itoa",
- "matchit",
+ "matchit 0.7.3",
  "memchr",
  "mime",
  "percent-encoding",
  "pin-project-lite",
  "rustversion",
  "serde",
+ "serde_json",
+ "serde_path_to_error",
+ "serde_urlencoded",
+ "sync_wrapper",
+ "tokio",
+ "tower",
+ "tower-layer",
+ "tower-service",
+]
+
+[[package]]
+name = "axum"
+version = "0.8.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "31b698c5f9a010f6573133b09e0de5408834d0c82f8d7475a89fc1867a71cd90"
+dependencies = [
+ "axum-core 0.5.6",
+ "bytes",
+ "form_urlencoded",
+ "futures-util",
+ "http 1.4.2",
+ "http-body",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "itoa",
+ "matchit 0.8.4",
+ "memchr",
+ "mime",
+ "percent-encoding",
+ "pin-project-lite",
+ "serde_core",
  "serde_json",
  "serde_path_to_error",
  "serde_urlencoded",
@@ -1780,6 +1788,24 @@ dependencies = [
  "mime",
  "pin-project-lite",
  "rustversion",
+ "sync_wrapper",
+ "tower-layer",
+ "tower-service",
+]
+
+[[package]]
+name = "axum-core"
+version = "0.5.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08c78f31d7b1291f7ee735c1c6780ccde7785daae9a9206026862dab7d8792d1"
+dependencies = [
+ "bytes",
+ "futures-core",
+ "http 1.4.2",
+ "http-body",
+ "http-body-util",
+ "mime",
+ "pin-project-lite",
  "sync_wrapper",
  "tower-layer",
  "tower-service",
@@ -1823,12 +1849,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
 
 [[package]]
-name = "base16ct"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
-
-[[package]]
 name = "base256emoji"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1849,12 +1869,6 @@ name = "base58"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6107fe1be6682a68940da878d9e9f5e90ca5745b3dec9fd1bb393c8777d4f581"
-
-[[package]]
-name = "base64"
-version = "0.21.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d297deb1925b89f2ccc13d7635fa0714f12c87adce1c75356b39ca9b7178567"
 
 [[package]]
 name = "base64"
@@ -1914,8 +1928,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "90dbd31c98227229239363921e60fcf5e558e43ec69094d46fc4996f08d1d5bc"
 dependencies = [
  "bitcoin_hashes",
+ "rand 0.8.7",
+ "rand_core 0.6.4",
  "serde",
  "unicode-normalization",
+ "zeroize",
 ]
 
 [[package]]
@@ -2018,15 +2035,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "block-padding"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
 name = "blst"
 version = "0.3.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2110,11 +2118,11 @@ dependencies = [
 [[package]]
 name = "bridge_core"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
+ "borsh 1.8.0",
  "lee_core",
  "risc0-zkvm",
- "serde",
 ]
 
 [[package]]
@@ -2129,7 +2137,7 @@ dependencies = [
 [[package]]
 name = "build_utils"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "anyhow",
  "risc0-binfmt",
@@ -2180,15 +2188,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 dependencies = [
  "serde",
-]
-
-[[package]]
-name = "bytesize"
-version = "2.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7354288c522e7e980fafd2075d63d1285794c3a6a16cdd492f189ea406e5f18b"
-dependencies = [
- "serde_core",
 ]
 
 [[package]]
@@ -2255,15 +2254,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
 
 [[package]]
-name = "cbc"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
-dependencies = [
- "cipher 0.5.2",
-]
-
-[[package]]
 name = "cc"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2273,18 +2263,6 @@ dependencies = [
  "jobserver",
  "libc",
  "shlex 2.0.1",
-]
-
-[[package]]
-name = "ccm"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0be9b34d99d395af800e996c5784f810f8400ccd64202f91859dc677825b5378"
-dependencies = [
- "aead 0.6.1",
- "cipher 0.5.2",
- "ctr 0.10.1",
- "ctutils",
 ]
 
 [[package]]
@@ -2449,7 +2427,7 @@ checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
 [[package]]
 name = "clock_core"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "borsh 1.8.0",
  "lee_core",
@@ -2498,24 +2476,26 @@ dependencies = [
 [[package]]
 name = "common"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "anyhow",
- "authenticated_transfer_core",
  "base64 0.22.1",
  "borsh 1.8.0",
+ "bridge_core",
  "clock_core",
+ "fee_core",
  "hex",
  "lee",
  "lee_core",
- "log",
- "logos-blockchain-common-http-client 0.0.0",
+ "logos-blockchain-zone-sdk 0.2.1 (git+https://github.com/logos-blockchain/logos-zone-sdk.git?tag=v0.2.1)",
  "programs",
  "serde",
  "serde_with",
  "sha2 0.10.9",
  "system_accounts",
+ "system_upgrader_core",
  "thiserror 2.0.19",
+ "tracing",
 ]
 
 [[package]]
@@ -2681,12 +2661,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cpubits"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
-
-[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2765,6 +2739,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "critical-section"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b"
+
+[[package]]
 name = "crossbeam-channel"
 version = "0.5.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2817,22 +2797,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "crypto-bigint"
-version = "0.7.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
-dependencies = [
- "cpubits",
- "ctutils",
- "getrandom 0.4.3",
- "hybrid-array",
- "num-traits",
- "rand_core 0.10.1",
- "subtle",
- "zeroize",
-]
-
-[[package]]
 name = "crypto-common"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2864,22 +2828,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "ctr"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baaca1c4b237092596f64d571e9db6ce4109c4ef9742e27590f1709594461f21"
-dependencies = [
- "cipher 0.5.2",
-]
-
-[[package]]
 name = "ctutils"
 version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
- "subtle",
 ]
 
 [[package]]
@@ -2892,9 +2846,25 @@ dependencies = [
  "cpufeatures 0.2.17",
  "curve25519-dalek-derive",
  "digest 0.10.7",
- "fiat-crypto",
+ "fiat-crypto 0.2.9",
  "rustc_version 0.4.1",
  "serde",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "curve25519-dalek"
+version = "5.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.0",
+ "curve25519-dalek-derive",
+ "digest 0.11.3",
+ "fiat-crypto 0.3.0",
+ "rustc_version 0.4.1",
  "subtle",
  "zeroize",
 ]
@@ -3045,37 +3015,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bef552e6f588e446098f6ba40d89ac146c8c7b64aade83c051ee00bb5d2bc18d"
 dependencies = [
  "uuid",
-]
-
-[[package]]
-name = "defmt"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2953bfe4f93bbd20cc71198842756f77d161884c99ebbabc41d80231ded88d1"
-dependencies = [
- "bitflags 1.3.2",
- "defmt-macros",
-]
-
-[[package]]
-name = "defmt-macros"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bad9c72e7ca2137e0dc3813245a0d282fd6daad32fd800af018306a9169b5fe8"
-dependencies = [
- "defmt-parser",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "defmt-parser"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "10d60334b3b2e7c9d91ef8150abfb6fa4c1c39ebbcf4a81c2e346aad939fee3e"
-dependencies = [
- "thiserror 2.0.19",
 ]
 
 [[package]]
@@ -3338,26 +3277,11 @@ checksum = "ee27f32b5c5292967d2d4a9d7f1e0b0aed2c15daded5a60300e4abb9d8020bca"
 dependencies = [
  "der 0.7.10",
  "digest 0.10.7",
- "elliptic-curve 0.13.8",
- "rfc6979 0.4.0",
- "serdect 0.2.0",
+ "elliptic-curve",
+ "rfc6979",
+ "serdect",
  "signature 2.2.0",
  "spki 0.7.3",
-]
-
-[[package]]
-name = "ecdsa"
-version = "0.17.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
-dependencies = [
- "der 0.8.1",
- "digest 0.11.3",
- "elliptic-curve 0.14.3",
- "rfc6979 0.6.0",
- "signature 3.0.0",
- "spki 0.8.0",
- "zeroize",
 ]
 
 [[package]]
@@ -3372,16 +3296,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed25519"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+dependencies = [
+ "signature 3.0.0",
+]
+
+[[package]]
 name = "ed25519-dalek"
 version = "2.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9"
 dependencies = [
- "curve25519-dalek",
- "ed25519",
+ "curve25519-dalek 4.1.3",
+ "ed25519 2.2.3",
  "rand_core 0.6.4",
  "serde",
  "sha2 0.10.9",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "ed25519-dalek"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+dependencies = [
+ "curve25519-dalek 5.1.0",
+ "ed25519 3.0.0",
+ "sha2 0.11.0",
  "subtle",
  "zeroize",
 ]
@@ -3396,6 +3342,18 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "educe"
+version = "0.7.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e451fac8dd8dece16234604bf1efce6e90fddd8ab6ad4d66eec0eca5160959dd"
+dependencies = [
+ "enum-ordinalize",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -3419,38 +3377,17 @@ version = "0.13.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b5e6043086bf7973472e0c7dff2142ea0b680d30e18d9cc40f267efbf222bd47"
 dependencies = [
- "base16ct 0.2.0",
- "crypto-bigint 0.5.5",
+ "base16ct",
+ "crypto-bigint",
  "digest 0.10.7",
- "ff 0.13.1",
+ "ff",
  "generic-array 0.14.7",
- "group 0.13.0",
+ "group",
  "pem-rfc7468",
  "pkcs8 0.10.2",
  "rand_core 0.6.4",
- "sec1 0.7.3",
- "serdect 0.2.0",
- "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "elliptic-curve"
-version = "0.14.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "900f37e7e18d74a2347389af6cd69e3a30d5cc9e697f40004865679aa75e9c7c"
-dependencies = [
- "base16ct 1.0.0",
- "crypto-bigint 0.7.11",
- "crypto-common 0.2.2",
- "digest 0.11.3",
- "ff 0.14.0",
- "group 0.14.0",
- "hkdf 0.13.0",
- "hybrid-array",
- "pkcs8 0.11.0",
- "rand_core 0.10.1",
- "sec1 0.8.1",
+ "sec1",
+ "serdect",
  "subtle",
  "zeroize",
 ]
@@ -3512,29 +3449,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "env_filter"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "900d271a03799a1ee8d1ca9b19893b48ca674a9284fefcfb85f05e74ed314217"
-dependencies = [
- "log",
- "regex",
-]
-
-[[package]]
-name = "env_logger"
-version = "0.11.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "de671bd27a75a797dc9ae289ba1e77276e75e2026408aab65185384e2d5cd3f6"
-dependencies = [
- "anstream",
- "anstyle",
- "env_filter",
- "jiff",
- "log",
 ]
 
 [[package]]
@@ -3606,6 +3520,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "fastbloom"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef975e30683b2d965054bb0a836f8973857c4ebf6acf274fe46617cd285060d8"
+dependencies = [
+ "foldhash 0.2.0",
+ "libm",
+ "portable-atomic",
+ "siphasher",
+]
+
+[[package]]
 name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3634,15 +3560,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "faucet_core"
-version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
-dependencies = [
- "lee_core",
- "serde",
-]
-
-[[package]]
 name = "fd-lock"
 version = "4.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3651,6 +3568,16 @@ dependencies = [
  "cfg-if",
  "rustix 1.1.4",
  "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "fee_core"
+version = "0.1.0"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
+dependencies = [
+ "borsh 1.8.0",
+ "lee_core",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
@@ -3664,20 +3591,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "ff"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1f686ab92a9fb0eaf188f6c6c87b89490baa6fdb0db4544ba4dc47f7942489f"
-dependencies = [
- "rand_core 0.10.1",
- "subtle",
-]
-
-[[package]]
 name = "fiat-crypto"
 version = "0.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
+
+[[package]]
+name = "fiat-crypto"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 
 [[package]]
 name = "filetime"
@@ -3837,6 +3760,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "futures-bounded"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2c93f4727951884ba6185c9a38379d94aba63c11c5cd14f2664062b99efb85a"
+dependencies = [
+ "futures-timer",
+ "futures-util",
+]
+
+[[package]]
 name = "futures-channel"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3915,12 +3848,12 @@ checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
 
 [[package]]
 name = "futures-timer"
-version = "3.0.4"
+version = "3.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af43fadb8a98512d547e37b4e92e0ced13e205c061b87b4623eff01d918d6968"
+checksum = "f288b0a4f20f9a56b5d1da57e2227c661b7b16168e2f72365f57b63326e29b24"
 dependencies = [
  "gloo-timers",
- "send_wrapper",
+ "send_wrapper 0.4.0",
 ]
 
 [[package]]
@@ -4052,9 +3985,9 @@ dependencies = [
 
 [[package]]
 name = "gloo-timers"
-version = "0.4.0"
+version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "482ce8a491a501da4cd806bd190275363d674f2845005c6ddbd5d3e1dd54495d"
+checksum = "9b995a66bb87bebce9a0f4a95aed01daca4872c050bfcb21653361c03bc35e5c"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -4081,19 +4014,8 @@ version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0f9ef7462f7c099f518d754361858f86d8a07af53ba9af0fe635bbccb151a63"
 dependencies = [
- "ff 0.13.1",
+ "ff",
  "rand_core 0.6.4",
- "subtle",
-]
-
-[[package]]
-name = "group"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7fd1a1c7a5206c5b7a3f5a0d7ccd3ff85d0c8f5133d62a02680255b0004af5f4"
-dependencies = [
- "ff 0.14.0",
- "rand_core 0.10.1",
  "subtle",
 ]
 
@@ -4192,6 +4114,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "hashlink"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8fe4badf6aa94b0c8888a01da97c6c5b5757556ca683880f3bc77ff3ca3d2aae"
+dependencies = [
+ "hashbrown 0.17.1",
+]
+
+[[package]]
 name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4243,6 +4174,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b07f60793ff0a4d9cef0f18e63b5357e06209987153a64648c972c1e5aff336f"
 
 [[package]]
+name = "hickory-net"
+version = "0.26.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ea9b43710d47761c90da994eeec7e1bee50095f2b4bcdfd42acd67ca5f814e47"
+dependencies = [
+ "async-trait",
+ "cfg-if",
+ "data-encoding",
+ "futures-channel",
+ "futures-io",
+ "futures-util",
+ "hickory-proto 0.26.4",
+ "idna",
+ "ipnet",
+ "jni 0.22.4",
+ "rand 0.10.2",
+ "thiserror 2.0.19",
+ "tinyvec",
+ "tokio",
+ "tracing",
+ "url",
+]
+
+[[package]]
 name = "hickory-proto"
 version = "0.25.0-alpha.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4269,6 +4224,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "hickory-proto"
+version = "0.26.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "927c672dc4fd1e4b7cfcb7b751fe1d5766638080b8d243b78165ef660c2061e7"
+dependencies = [
+ "data-encoding",
+ "idna",
+ "ipnet",
+ "jni 0.22.4",
+ "once_cell",
+ "prefix-trie",
+ "rand 0.10.2",
+ "ring",
+ "thiserror 2.0.19",
+ "tinyvec",
+ "tracing",
+ "url",
+]
+
+[[package]]
 name = "hickory-resolver"
 version = "0.25.0-alpha.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4276,7 +4251,7 @@ checksum = "5762f69ebdbd4ddb2e975cd24690bf21fe6b2604039189c26acddbc427f12887"
 dependencies = [
  "cfg-if",
  "futures-util",
- "hickory-proto",
+ "hickory-proto 0.25.0-alpha.5",
  "ipconfig",
  "moka",
  "once_cell",
@@ -4284,6 +4259,32 @@ dependencies = [
  "rand 0.9.5",
  "resolv-conf",
  "smallvec",
+ "thiserror 2.0.19",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "hickory-resolver"
+version = "0.26.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e847eb9a1b4e6bd038c2ff9400aff8ba02b450baa7f691bc56359c9af0418145"
+dependencies = [
+ "cfg-if",
+ "futures-util",
+ "hickory-net",
+ "hickory-proto 0.26.4",
+ "ipconfig",
+ "ipnet",
+ "jni 0.22.4",
+ "moka",
+ "ndk-context",
+ "once_cell",
+ "parking_lot",
+ "rand 0.10.2",
+ "resolv-conf",
+ "smallvec",
+ "system-configuration 0.8.0",
  "thiserror 2.0.19",
  "tokio",
  "tracing",
@@ -4430,9 +4431,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "707114b52a152fa7bdb290cd7cd5912d9467273b6d74e21b8d81aca1f8533f6b"
 dependencies = [
  "ctutils",
- "subtle",
  "typenum",
- "zeroize",
 ]
 
 [[package]]
@@ -4719,6 +4718,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "igd-next"
+version = "0.17.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "de7238d487a9aff61f81b5ab41c0a841532a115a398b5fa92a2fadd0885e2581"
+dependencies = [
+ "attohttpc 0.30.1",
+ "bytes",
+ "futures",
+ "http 1.4.2",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "log",
+ "rand 0.10.2",
+ "tokio",
+ "url",
+ "xmltree",
+]
+
+[[package]]
 name = "impl-codec"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4750,28 +4769,27 @@ version = "0.2.1"
 dependencies = [
  "anyhow",
  "clap",
- "clock_core",
  "common 0.2.1",
  "futures",
  "hex",
+ "lee_core",
  "logos-blockchain-common-http-client 0.2.1",
  "logos-blockchain-core 0.2.1",
- "logos-blockchain-key-management-system-service",
- "logos-blockchain-zone-sdk",
+ "logos-blockchain-key-management-system-service 0.2.1",
+ "logos-blockchain-zone-sdk 0.2.1",
  "oracle_prices_client",
  "oracle_register_client",
  "prost 0.14.4",
  "prost-build",
  "reqwest 0.12.28",
  "rs_merkle",
+ "serde_json",
  "sha2 0.11.0",
- "spel-framework",
  "tokio",
  "tokio-util",
  "toml 1.1.8+spec-1.1.0",
  "tracing",
  "tracing-subscriber 0.3.23",
- "wallet",
 ]
 
 [[package]]
@@ -4844,7 +4862,6 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4250ce6452e92010fdf7268ccc5d14faa80bb12fc741938534c58f16804e03c7"
 dependencies = [
- "block-padding",
  "hybrid-array",
 ]
 
@@ -4881,6 +4898,9 @@ name = "ipnet"
 version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "is-terminal"
@@ -4955,42 +4975,6 @@ dependencies = [
  "lazy_static",
  "spongefish",
  "zeroize",
-]
-
-[[package]]
-name = "jiff"
-version = "0.2.35"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "668b7183bd07af9a4885f5c35b0cc5c83c4607a913c16b7e17291832910d2dcc"
-dependencies = [
- "defmt",
- "jiff-core",
- "jiff-static",
- "log",
- "portable-atomic",
- "portable-atomic-util",
- "serde_core",
-]
-
-[[package]]
-name = "jiff-core"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7feca88439efe53da3754500c1851dedf3cb36c524dd5cf8225cc0794de95d09"
-dependencies = [
- "defmt",
-]
-
-[[package]]
-name = "jiff-static"
-version = "0.2.35"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a69dcb3a21cfb32ce1cd056169337ca284af0766dd766e7878819b251a49204"
-dependencies = [
- "jiff-core",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -5079,13 +5063,27 @@ dependencies = [
 
 [[package]]
 name = "js-sys"
-version = "0.3.103"
+version = "0.3.85"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53b44bfcdb3f8d5837a46dae1ca9660a837176eee74a28b229bc626816589102"
+checksum = "8c942ebf8e95485ca0d52d97da7c5a2c387d0e7f0ba4c35e93bfcaee045955b3"
 dependencies = [
- "cfg-if",
- "futures-util",
+ "once_cell",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "json-subscriber"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7450152f0f81b8a1ad51e69fcc114ef6155d1a4efa076697471c4f572067de15"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-core",
+ "tracing-serde",
+ "tracing-subscriber 0.3.23",
+ "uuid",
 ]
 
 [[package]]
@@ -5236,27 +5234,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6e3919bbaa2945715f0bb6d3934a173d1e9a59ac23767fbaaef277265a7411b"
 dependencies = [
  "cfg-if",
- "ecdsa 0.16.9",
- "elliptic-curve 0.13.8",
+ "ecdsa",
+ "elliptic-curve",
  "once_cell",
- "serdect 0.2.0",
+ "serdect",
  "sha2 0.10.9",
  "signature 2.2.0",
-]
-
-[[package]]
-name = "k256"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93f50113171a713f4a4231ef82eb26703607139b35dcb56241f0ceab2ae1f7d8"
-dependencies = [
- "cpubits",
- "ecdsa 0.17.0",
- "elliptic-curve 0.14.3",
- "primeorder",
- "sha2 0.11.0",
- "signature 3.0.0",
- "wnaf",
 ]
 
 [[package]]
@@ -5302,7 +5285,7 @@ dependencies = [
 [[package]]
 name = "key_protocol"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -5311,53 +5294,12 @@ dependencies = [
  "hex",
  "hmac-sha512",
  "itertools 0.14.0",
- "k256 0.13.4",
  "lee",
  "lee_core",
  "ml-kem",
  "rand 0.8.7",
  "serde",
  "sha2 0.10.9",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "keycard-rs"
-version = "0.1.0"
-source = "git+https://github.com/keycard-tech/keycard-rs?rev=9535a657ba04b1e6916de51777e22b4837c1a84d#9535a657ba04b1e6916de51777e22b4837c1a84d"
-dependencies = [
- "aes 0.9.4",
- "base64 0.21.7",
- "cbc",
- "ccm",
- "generic-array 0.14.7",
- "getrandom 0.2.17",
- "getrandom 0.4.3",
- "hkdf 0.13.0",
- "hmac 0.13.0",
- "k256 0.14.0",
- "pbkdf2",
- "pcsc",
- "rand_core 0.6.4",
- "sha2 0.11.0",
- "sha3 0.12.0",
- "thiserror 1.0.69",
- "typenum",
- "zeroize",
-]
-
-[[package]]
-name = "keycard_wallet"
-version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
-dependencies = [
- "bip39",
- "hex",
- "keycard-rs",
- "lee",
- "log",
- "pcsc",
- "rand 0.8.7",
  "thiserror 2.0.19",
  "zeroize",
 ]
@@ -5412,34 +5354,37 @@ dependencies = [
 [[package]]
 name = "lee"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "anyhow",
  "borsh 1.8.0",
  "build_utils",
  "hex",
- "k256 0.13.4",
+ "k256",
  "lee_core",
- "log",
+ "program_loader_core",
  "rand 0.8.7",
  "risc0-binfmt",
+ "risc0-zkos-v1compat",
  "risc0-zkvm",
+ "rpds",
  "serde",
  "serde_with",
  "sha2 0.10.9",
  "thiserror 2.0.19",
+ "tracing",
+ "zeroize",
 ]
 
 [[package]]
 name = "lee_core"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "base58",
  "borsh 1.8.0",
- "bytemuck",
- "bytesize",
  "chacha20",
+ "derive_more",
  "ml-kem",
  "risc0-zkvm",
  "serde",
@@ -5480,24 +5425,56 @@ dependencies = [
  "futures",
  "futures-timer",
  "getrandom 0.2.17",
- "libp2p-allow-block-list",
- "libp2p-autonat",
- "libp2p-connection-limits",
- "libp2p-core",
- "libp2p-dns",
- "libp2p-gossipsub",
- "libp2p-identify",
- "libp2p-identity",
- "libp2p-kad",
- "libp2p-mdns",
- "libp2p-metrics",
- "libp2p-quic",
- "libp2p-swarm",
- "libp2p-tcp",
- "libp2p-upnp",
- "multiaddr",
+ "libp2p-allow-block-list 0.5.0",
+ "libp2p-autonat 0.14.0",
+ "libp2p-connection-limits 0.5.0",
+ "libp2p-core 0.43.2",
+ "libp2p-dns 0.43.0",
+ "libp2p-gossipsub 0.48.0",
+ "libp2p-identify 0.46.0",
+ "libp2p-identity 0.2.14",
+ "libp2p-kad 0.47.0",
+ "libp2p-mdns 0.47.0",
+ "libp2p-metrics 0.16.0",
+ "libp2p-quic 0.12.0",
+ "libp2p-swarm 0.46.0",
+ "libp2p-tcp 0.43.0",
+ "libp2p-upnp 0.4.0",
+ "multiaddr 0.18.2",
  "pin-project",
- "rw-stream-sink",
+ "rw-stream-sink 0.4.0",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "libp2p"
+version = "0.57.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9bd752f66522780daa3acfd0103a2dccb3921e4c09db5f777bfca98227c8e74d"
+dependencies = [
+ "bytes",
+ "either",
+ "futures",
+ "futures-timer",
+ "getrandom 0.4.3",
+ "libp2p-allow-block-list 0.7.0",
+ "libp2p-autonat 0.16.0",
+ "libp2p-connection-limits 0.7.0",
+ "libp2p-core 0.44.0",
+ "libp2p-dns 0.45.0",
+ "libp2p-gossipsub 0.50.1",
+ "libp2p-identify 0.48.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-kad 0.49.0",
+ "libp2p-mdns 0.49.0",
+ "libp2p-metrics 0.18.0",
+ "libp2p-quic 0.14.0",
+ "libp2p-swarm 0.48.0",
+ "libp2p-tcp 0.45.0",
+ "libp2p-upnp 0.7.0",
+ "multiaddr 0.19.1",
+ "pin-project",
+ "rw-stream-sink 0.5.0",
  "thiserror 2.0.19",
 ]
 
@@ -5507,9 +5484,20 @@ version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "38944b7cb981cc93f2f0fb411ff82d0e983bd226fbcc8d559639a3a73236568b"
 dependencies = [
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
+]
+
+[[package]]
+name = "libp2p-allow-block-list"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3074eaa93c889a9f56e5e4ecbbb8a5213652b22af0a1d880504345f2bd8768c4"
+dependencies = [
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
 ]
 
 [[package]]
@@ -5522,16 +5510,40 @@ dependencies = [
  "asynchronous-codec",
  "either",
  "futures",
- "futures-bounded",
+ "futures-bounded 0.2.4",
  "futures-timer",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-request-response",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-request-response 0.28.0",
+ "libp2p-swarm 0.46.0",
  "quick-protobuf",
  "quick-protobuf-codec",
  "rand 0.8.7",
  "rand_core 0.6.4",
+ "thiserror 2.0.19",
+ "tracing",
+ "web-time",
+]
+
+[[package]]
+name = "libp2p-autonat"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "651fcbe0470d52db88ace805e94fd074aa18537312d43cbb531f761fa6916b43"
+dependencies = [
+ "asynchronous-codec",
+ "either",
+ "futures",
+ "futures-bounded 0.3.1",
+ "futures-timer",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-request-response 0.30.0",
+ "libp2p-swarm 0.48.0",
+ "prost 0.14.4",
+ "prost-codec",
+ "rand 0.10.2",
+ "rand_core 0.10.1",
  "thiserror 2.0.19",
  "tracing",
  "web-time",
@@ -5543,9 +5555,20 @@ version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "efe9323175a17caa8a2ed4feaf8a548eeef5e0b72d03840a0eab4bcb0210ce1c"
 dependencies = [
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
+]
+
+[[package]]
+name = "libp2p-connection-limits"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "11b98b22c89fc70113a8988db523b0715e299c804e08da7eb20b8440b8249833"
+dependencies = [
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
 ]
 
 [[package]]
@@ -5558,15 +5581,40 @@ dependencies = [
  "fnv",
  "futures",
  "futures-timer",
- "libp2p-identity",
- "multiaddr",
+ "libp2p-identity 0.2.14",
+ "multiaddr 0.18.2",
  "multihash",
- "multistream-select",
+ "multistream-select 0.13.0",
  "parking_lot",
  "pin-project",
  "quick-protobuf",
  "rand 0.8.7",
- "rw-stream-sink",
+ "rw-stream-sink 0.4.0",
+ "thiserror 2.0.19",
+ "tracing",
+ "unsigned-varint 0.8.0",
+ "web-time",
+]
+
+[[package]]
+name = "libp2p-core"
+version = "0.44.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2b1a55b9d5e51389db344a609d8c2ff35eabd870a8400067d66d2b1b6f8df68"
+dependencies = [
+ "either",
+ "fnv",
+ "futures",
+ "futures-timer",
+ "libp2p-identity 0.3.1",
+ "multiaddr 0.19.1",
+ "multihash",
+ "multistream-select 0.14.0",
+ "parking_lot",
+ "pin-project",
+ "prost 0.14.4",
+ "rand 0.10.2",
+ "rw-stream-sink 0.5.0",
  "thiserror 2.0.19",
  "tracing",
  "unsigned-varint 0.8.0",
@@ -5581,9 +5629,24 @@ checksum = "1b780a1150214155b0ed1cdf09fbd2e1b0442604f9146a431d1b21d23eef7bd7"
 dependencies = [
  "async-trait",
  "futures",
- "hickory-resolver",
- "libp2p-core",
- "libp2p-identity",
+ "hickory-resolver 0.25.0-alpha.5",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "parking_lot",
+ "smallvec",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-dns"
+version = "0.45.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "18694695e98ff9ce26ee245fdede7cd0b4186cb793b25da3258d9c053400a291"
+dependencies = [
+ "futures",
+ "hickory-resolver 0.26.4",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
  "parking_lot",
  "smallvec",
  "tracing",
@@ -5607,16 +5670,47 @@ dependencies = [
  "getrandom 0.2.17",
  "hashlink 0.9.1",
  "hex_fmt",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
- "prometheus-client",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
+ "prometheus-client 0.22.3",
  "quick-protobuf",
  "quick-protobuf-codec",
  "rand 0.8.7",
  "regex",
  "serde",
  "sha2 0.10.9",
+ "tracing",
+ "web-time",
+]
+
+[[package]]
+name = "libp2p-gossipsub"
+version = "0.50.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c28d7256540bd1a5df45cf6d7a7d8c58e913ad63ccfaa2f97983ec077b2794a"
+dependencies = [
+ "async-channel",
+ "asynchronous-codec",
+ "base64 0.23.1",
+ "byteorder",
+ "bytes",
+ "either",
+ "fnv",
+ "futures",
+ "futures-timer",
+ "getrandom 0.4.3",
+ "hashlink 0.12.3",
+ "hex_fmt",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
+ "prost 0.14.4",
+ "prost-codec",
+ "rand 0.10.2",
+ "regex",
+ "serde",
+ "sha2 0.11.0",
  "tracing",
  "web-time",
 ]
@@ -5630,13 +5724,34 @@ dependencies = [
  "asynchronous-codec",
  "either",
  "futures",
- "futures-bounded",
+ "futures-bounded 0.2.4",
  "futures-timer",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
  "quick-protobuf",
  "quick-protobuf-codec",
+ "smallvec",
+ "thiserror 2.0.19",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-identify"
+version = "0.48.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b2dd130b2cbbcecb55e923c5ba4183e6b9af542b4251680017300c693a6e183c"
+dependencies = [
+ "asynchronous-codec",
+ "either",
+ "futures",
+ "futures-bounded 0.3.1",
+ "futures-timer",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
+ "prost 0.14.4",
+ "prost-codec",
  "smallvec",
  "thiserror 2.0.19",
  "tracing",
@@ -5650,14 +5765,33 @@ checksum = "9525f3831544f7ae497bde79adf114ef127b0fbbb97edbbf692a80408636421c"
 dependencies = [
  "asn1_der",
  "bs58",
- "ed25519-dalek",
+ "ed25519-dalek 2.2.0",
  "hkdf 0.12.4",
- "k256 0.13.4",
+ "k256",
  "multihash",
  "prost 0.14.4",
  "rand 0.8.7",
  "serde",
  "sha2 0.10.9",
+ "thiserror 2.0.19",
+ "tracing",
+ "zeroize",
+]
+
+[[package]]
+name = "libp2p-identity"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4af6ad75465f6bf26a1001ddbf6f2b6b84a4673bf6de289f68cdbb1430098627"
+dependencies = [
+ "bs58",
+ "ed25519-dalek 3.0.0",
+ "hkdf 0.13.0",
+ "multihash",
+ "prost 0.14.4",
+ "rand 0.10.2",
+ "serde",
+ "sha2 0.11.0",
  "thiserror 2.0.19",
  "tracing",
  "zeroize",
@@ -5674,16 +5808,44 @@ dependencies = [
  "either",
  "fnv",
  "futures",
- "futures-bounded",
+ "futures-bounded 0.2.4",
  "futures-timer",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
  "quick-protobuf",
  "quick-protobuf-codec",
  "rand 0.8.7",
  "serde",
  "sha2 0.10.9",
+ "smallvec",
+ "thiserror 2.0.19",
+ "tracing",
+ "uint 0.10.0",
+ "web-time",
+]
+
+[[package]]
+name = "libp2p-kad"
+version = "0.49.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "973caa45045e53f3cf1cf3d596888b82602b30640fd75485836c81aa66e7c38a"
+dependencies = [
+ "asynchronous-codec",
+ "bytes",
+ "either",
+ "fnv",
+ "futures",
+ "futures-bounded 0.3.1",
+ "futures-timer",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
+ "prost 0.14.4",
+ "prost-codec",
+ "rand 0.10.2",
+ "serde",
+ "sha2 0.11.0",
  "smallvec",
  "thiserror 2.0.19",
  "tracing",
@@ -5698,14 +5860,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "11d0ba095e1175d797540e16b62e7576846b883cb5046d4159086837b36846cc"
 dependencies = [
  "futures",
- "hickory-proto",
+ "hickory-proto 0.25.0-alpha.5",
  "if-watch",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
  "rand 0.8.7",
  "smallvec",
  "socket2 0.5.10",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-mdns"
+version = "0.49.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e82fb6db53f8ba1642bc0695ee589f7bcc1ff9028a9d068a88ee0db5b94667f"
+dependencies = [
+ "futures",
+ "hickory-proto 0.26.4",
+ "if-watch",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
+ "rand 0.10.2",
+ "smallvec",
+ "socket2 0.6.5",
  "tokio",
  "tracing",
 ]
@@ -5717,14 +5898,32 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2ce58c64292e87af624fcb86465e7dd8342e46a388d71e8fec0ab37ee789630a"
 dependencies = [
  "futures",
- "libp2p-core",
- "libp2p-gossipsub",
- "libp2p-identify",
- "libp2p-identity",
- "libp2p-kad",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-gossipsub 0.48.0",
+ "libp2p-identify 0.46.0",
+ "libp2p-identity 0.2.14",
+ "libp2p-kad 0.47.0",
+ "libp2p-swarm 0.46.0",
  "pin-project",
- "prometheus-client",
+ "prometheus-client 0.22.3",
+ "web-time",
+]
+
+[[package]]
+name = "libp2p-metrics"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3106bb2e4116c9cfa6b87ece6632d9582606fe923aabde27a42a001f3061ff82"
+dependencies = [
+ "futures",
+ "libp2p-core 0.44.0",
+ "libp2p-gossipsub 0.50.1",
+ "libp2p-identify 0.48.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-kad 0.49.0",
+ "libp2p-swarm 0.48.0",
+ "pin-project",
+ "prometheus-client 0.25.2",
  "web-time",
 ]
 
@@ -5737,8 +5936,8 @@ dependencies = [
  "asynchronous-codec",
  "bytes",
  "futures",
- "libp2p-core",
- "libp2p-identity",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
  "quick-protobuf",
  "quick-protobuf-codec",
  "tracing",
@@ -5753,14 +5952,36 @@ dependencies = [
  "futures",
  "futures-timer",
  "if-watch",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-tls",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-tls 0.6.2",
  "quinn",
  "rand 0.8.7",
  "ring",
  "rustls",
  "socket2 0.5.10",
+ "thiserror 2.0.19",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-quic"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4f78ca359466657b380e469fe8c04df2f4447d1430838e6c3cef4a1c51ccb2ee"
+dependencies = [
+ "futures",
+ "futures-timer",
+ "if-watch",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-tls 0.7.0",
+ "quinn",
+ "quinn-proto",
+ "rand 0.10.2",
+ "ring",
+ "socket2 0.6.5",
  "thiserror 2.0.19",
  "tokio",
  "tracing",
@@ -5774,11 +5995,27 @@ checksum = "548fe44a80ff275d400f1b26b090d441d83ef73efabbeb6415f4ce37e5aed865"
 dependencies = [
  "async-trait",
  "futures",
- "futures-bounded",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "futures-bounded 0.2.4",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
  "rand 0.8.7",
+ "smallvec",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-request-response"
+version = "0.30.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca1d1f3a4d7b7080eb959098f276f57ecbc3102f7d3d46f109ccdaa00d2842d9"
+dependencies = [
+ "futures",
+ "futures-bounded 0.3.1",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
+ "rand 0.10.2",
  "smallvec",
  "tracing",
 ]
@@ -5790,10 +6027,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "826716f1ee125895f1fb44911413cba023485b552ff96c7a2159bd037ac619bb"
 dependencies = [
  "futures",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm 0.46.0",
  "rand 0.8.7",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-stream"
+version = "0.5.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f601608210b097bfd4433de5fd262fdfddc89b70ebdb00fb7f2f10c2f5ffb677"
+dependencies = [
+ "futures",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm 0.48.0",
+ "rand 0.10.2",
  "tracing",
 ]
 
@@ -5807,16 +6058,40 @@ dependencies = [
  "fnv",
  "futures",
  "futures-timer",
- "libp2p-core",
- "libp2p-identity",
- "libp2p-swarm-derive",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
+ "libp2p-swarm-derive 0.35.0",
  "lru 0.12.5",
- "multistream-select",
+ "multistream-select 0.13.0",
  "once_cell",
  "rand 0.8.7",
  "smallvec",
  "tokio",
  "tracing",
+ "web-time",
+]
+
+[[package]]
+name = "libp2p-swarm"
+version = "0.48.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57ccbe1baeaef036ffde4b265871e11c64d29464036bba635378f356bcdca854"
+dependencies = [
+ "either",
+ "fnv",
+ "futures",
+ "futures-timer",
+ "getrandom 0.4.3",
+ "hashlink 0.12.3",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "libp2p-swarm-derive 0.36.0",
+ "multistream-select 0.14.0",
+ "rand 0.10.2",
+ "smallvec",
+ "tokio",
+ "tracing",
+ "wasm-bindgen-futures",
  "web-time",
 ]
 
@@ -5833,6 +6108,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "libp2p-swarm-derive"
+version = "0.36.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fbfd25141698cdf6878f26a839f28caa54a7906fbb3e6d0988b9eeb34dea3103"
+dependencies = [
+ "heck",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
 name = "libp2p-swarm-test"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5841,11 +6127,11 @@ dependencies = [
  "async-trait",
  "futures",
  "futures-timer",
- "libp2p-core",
- "libp2p-identity",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
  "libp2p-plaintext",
- "libp2p-swarm",
- "libp2p-tcp",
+ "libp2p-swarm 0.46.0",
+ "libp2p-tcp 0.43.0",
  "libp2p-yamux",
  "tracing",
 ]
@@ -5860,8 +6146,24 @@ dependencies = [
  "futures-timer",
  "if-watch",
  "libc",
- "libp2p-core",
+ "libp2p-core 0.43.2",
  "socket2 0.5.10",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-tcp"
+version = "0.45.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e753c9e69fec40b3687e38a25e34fc5dfa9c6d0e29614c9b4d28ee7dc8c32a7a"
+dependencies = [
+ "futures",
+ "futures-timer",
+ "if-watch",
+ "libc",
+ "libp2p-core 0.44.0",
+ "socket2 0.6.5",
  "tokio",
  "tracing",
 ]
@@ -5874,15 +6176,34 @@ checksum = "96ff65a82e35375cbc31ebb99cacbbf28cb6c4fefe26bf13756ddcf708d40080"
 dependencies = [
  "futures",
  "futures-rustls",
- "libp2p-core",
- "libp2p-identity",
+ "libp2p-core 0.43.2",
+ "libp2p-identity 0.2.14",
  "rcgen",
  "ring",
  "rustls",
  "rustls-webpki",
  "thiserror 2.0.19",
- "x509-parser",
- "yasna",
+ "x509-parser 0.17.0",
+ "yasna 0.5.2",
+]
+
+[[package]]
+name = "libp2p-tls"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01dc85ad2bbc3506502f430a00dd913ec87f31e1894291cb9b923168babb6485"
+dependencies = [
+ "futures",
+ "futures-rustls",
+ "libp2p-core 0.44.0",
+ "libp2p-identity 0.3.1",
+ "rcgen",
+ "ring",
+ "rustls",
+ "rustls-webpki",
+ "thiserror 2.0.19",
+ "x509-parser 0.18.1",
+ "yasna 0.6.0",
 ]
 
 [[package]]
@@ -5894,8 +6215,23 @@ dependencies = [
  "futures",
  "futures-timer",
  "igd-next 0.15.1",
- "libp2p-core",
- "libp2p-swarm",
+ "libp2p-core 0.43.2",
+ "libp2p-swarm 0.46.0",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "libp2p-upnp"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "298e2b41af943bc4e429f03a72b9991c1353a4c5bbb0a45ae06b393002965b70"
+dependencies = [
+ "futures",
+ "futures-timer",
+ "igd-next 0.17.1",
+ "libp2p-core 0.44.0",
+ "libp2p-swarm 0.48.0",
  "tokio",
  "tracing",
 ]
@@ -5908,7 +6244,7 @@ checksum = "f15df094914eb4af272acf9adaa9e287baa269943f32ea348ba29cfb9bfc60d8"
 dependencies = [
  "either",
  "futures",
- "libp2p-core",
+ "libp2p-core 0.43.2",
  "thiserror 2.0.19",
  "tracing",
  "yamux 0.12.1",
@@ -5994,27 +6330,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad"
 
 [[package]]
-name = "logos-blockchain-blake2btree"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logging"
+version = "0.1.0"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
- "blake2",
- "logos-blockchain-dynamic-merkle",
- "logos-blockchain-merkle-tree",
+ "json-subscriber",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber 0.3.23",
 ]
 
 [[package]]
-name = "logos-blockchain-blend-crypto"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-binary-codec"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "blake2",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-poq 0.0.0",
- "logos-blockchain-poseidon2 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "rs-merkle-tree",
+ "bincode",
+ "bytes",
+ "hex",
+ "indexmap 2.14.0",
+ "logos-blockchain-binary-codec-macros",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "serde",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "logos-blockchain-binary-codec-macros"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "hex",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -6032,28 +6382,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-blend-message"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-blend-crypto"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "blake2",
- "derivative",
- "hex",
- "itertools 0.14.0",
- "logos-blockchain-blend-crypto 0.0.0",
- "logos-blockchain-blend-proofs 0.0.0",
- "logos-blockchain-codec",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-key-management-system-keys 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "serde",
- "serde_with",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-poq 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "rand 0.8.7",
+ "rand_chacha 0.3.1",
+ "rs-merkle-tree",
  "thiserror 2.0.19",
- "tracing",
- "zeroize",
 ]
 
 [[package]]
@@ -6081,23 +6421,29 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-blend-proofs"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-blend-message"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "ed25519-dalek",
- "generic-array 1.4.4",
+ "blake2",
+ "educe 0.7.6",
  "hex",
- "logos-blockchain-blend-crypto 0.0.0",
- "logos-blockchain-codec",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-pol 0.0.0",
- "logos-blockchain-poq 0.0.0",
- "logos-blockchain-poseidon2 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "num-bigint",
+ "itertools 0.14.0",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-blend-crypto 0.4.0",
+ "logos-blockchain-blend-proofs 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-engine 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "rand 0.8.7",
+ "rand_chacha 0.3.1",
  "serde",
+ "serde_with",
  "thiserror 2.0.19",
+ "tracing",
  "zeroize",
 ]
 
@@ -6106,7 +6452,7 @@ name = "logos-blockchain-blend-proofs"
 version = "0.2.1"
 dependencies = [
  "const-hex",
- "ed25519-dalek",
+ "ed25519-dalek 2.2.0",
  "generic-array 1.4.4",
  "hex",
  "logos-blockchain-blend-crypto 0.2.1",
@@ -6124,17 +6470,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-chain-broadcast-service"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-blend-proofs"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "async-trait",
- "derivative",
- "logos-blockchain-core 0.0.0",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
+ "ed25519-dalek 2.2.0",
+ "generic-array 1.4.4",
+ "hex",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-blend-crypto 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-pol 0.4.0",
+ "logos-blockchain-poq 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "num-bigint",
+ "rand 0.8.7",
  "serde",
- "tokio",
- "tracing",
+ "thiserror 2.0.19",
+ "zeroize",
 ]
 
 [[package]]
@@ -6144,41 +6498,25 @@ dependencies = [
  "async-trait",
  "derivative",
  "logos-blockchain-core 0.2.1",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
  "serde",
  "tokio",
  "tracing",
 ]
 
 [[package]]
-name = "logos-blockchain-chain-service"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-chain-broadcast-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "async-trait",
- "bytes",
- "derivative",
- "futures",
- "logos-blockchain-chain-broadcast-service 0.0.0",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "logos-blockchain-cryptarchia-sync 0.0.0",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-ledger 0.0.0",
- "logos-blockchain-network-service 0.0.0",
- "logos-blockchain-services-utils 0.0.0",
- "logos-blockchain-storage-service 0.0.0",
- "logos-blockchain-time-service 0.0.0",
- "logos-blockchain-tracing 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
+ "educe 0.7.6",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "overwatch 0.2.0",
  "serde",
- "serde_with",
- "thiserror 2.0.19",
- "time",
  "tokio",
  "tracing",
- "tracing-futures",
 ]
 
 [[package]]
@@ -6203,7 +6541,7 @@ dependencies = [
  "logos-blockchain-tracing 0.2.1",
  "logos-blockchain-utils 0.2.1",
  "logos-blockchain-utxotree 0.2.1",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
  "rand 0.8.7",
  "serde",
  "serde_with",
@@ -6213,7 +6551,41 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-futures",
- "utoipa",
+ "utoipa 4.2.3",
+]
+
+[[package]]
+name = "logos-blockchain-chain-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "educe 0.7.6",
+ "futures",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-chain-broadcast-service 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-engine 0.4.0",
+ "logos-blockchain-cryptarchia-sync 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-ledger 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-network-service 0.4.0",
+ "logos-blockchain-services-utils 0.4.0",
+ "logos-blockchain-storage-service 0.4.0",
+ "logos-blockchain-time-service 0.4.0",
+ "logos-blockchain-tracing 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "overwatch 0.2.0",
+ "serde",
+ "serde_with",
+ "thiserror 2.0.19",
+ "time",
+ "tokio",
+ "tracing",
+ "tracing-futures",
 ]
 
 [[package]]
@@ -6229,11 +6601,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "logos-blockchain-circuits-build"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
+dependencies = [
+ "dirs",
+ "fd-lock",
+ "flate2",
+ "tar",
+ "ureq",
+]
+
+[[package]]
 name = "logos-blockchain-circuits-common"
 version = "0.5.3"
 source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.3#127626881faa975aa8e9868422cf6bbb08fcb512"
 dependencies = [
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-types 0.5.3",
+]
+
+[[package]]
+name = "logos-blockchain-circuits-common"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
+dependencies = [
+ "logos-blockchain-circuits-types 0.5.7",
 ]
 
 [[package]]
@@ -6241,9 +6633,19 @@ name = "logos-blockchain-circuits-poc-sys"
 version = "0.5.3"
 source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.3#127626881faa975aa8e9868422cf6bbb08fcb512"
 dependencies = [
- "logos-blockchain-circuits-build",
- "logos-blockchain-circuits-common",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-build 0.5.3",
+ "logos-blockchain-circuits-common 0.5.3",
+ "logos-blockchain-circuits-types 0.5.3",
+]
+
+[[package]]
+name = "logos-blockchain-circuits-poc-sys"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
+dependencies = [
+ "logos-blockchain-circuits-build 0.5.7",
+ "logos-blockchain-circuits-common 0.5.7",
+ "logos-blockchain-circuits-types 0.5.7",
 ]
 
 [[package]]
@@ -6251,9 +6653,19 @@ name = "logos-blockchain-circuits-pol-sys"
 version = "0.5.3"
 source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.3#127626881faa975aa8e9868422cf6bbb08fcb512"
 dependencies = [
- "logos-blockchain-circuits-build",
- "logos-blockchain-circuits-common",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-build 0.5.3",
+ "logos-blockchain-circuits-common 0.5.3",
+ "logos-blockchain-circuits-types 0.5.3",
+]
+
+[[package]]
+name = "logos-blockchain-circuits-pol-sys"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
+dependencies = [
+ "logos-blockchain-circuits-build 0.5.7",
+ "logos-blockchain-circuits-common 0.5.7",
+ "logos-blockchain-circuits-types 0.5.7",
 ]
 
 [[package]]
@@ -6261,17 +6673,19 @@ name = "logos-blockchain-circuits-poq-sys"
 version = "0.5.3"
 source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.3#127626881faa975aa8e9868422cf6bbb08fcb512"
 dependencies = [
- "logos-blockchain-circuits-build",
- "logos-blockchain-circuits-common",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-build 0.5.3",
+ "logos-blockchain-circuits-common 0.5.3",
+ "logos-blockchain-circuits-types 0.5.3",
 ]
 
 [[package]]
-name = "logos-blockchain-circuits-prover"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-circuits-poq-sys"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
 dependencies = [
- "rust-rapidsnark",
+ "logos-blockchain-circuits-build 0.5.7",
+ "logos-blockchain-circuits-common 0.5.7",
+ "logos-blockchain-circuits-types 0.5.7",
 ]
 
 [[package]]
@@ -6282,13 +6696,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "logos-blockchain-circuits-prover"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "rust-rapidsnark",
+]
+
+[[package]]
 name = "logos-blockchain-circuits-signature-sys"
 version = "0.5.3"
 source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.3#127626881faa975aa8e9868422cf6bbb08fcb512"
 dependencies = [
- "logos-blockchain-circuits-build",
- "logos-blockchain-circuits-common",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-build 0.5.3",
+ "logos-blockchain-circuits-common 0.5.3",
+ "logos-blockchain-circuits-types 0.5.3",
+]
+
+[[package]]
+name = "logos-blockchain-circuits-signature-sys"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
+dependencies = [
+ "logos-blockchain-circuits-build 0.5.7",
+ "logos-blockchain-circuits-common 0.5.7",
+ "logos-blockchain-circuits-types 0.5.7",
 ]
 
 [[package]]
@@ -6301,49 +6733,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-codec"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-circuits-types"
+version = "0.5.7"
+source = "git+https://github.com/logos-blockchain/logos-blockchain-circuits.git?tag=v0.5.7#ebf7ddf5b5b625ef4ea7c803171c670beebd05ef"
 dependencies = [
- "hex",
- "logos-blockchain-codec-macros",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "logos-blockchain-codec-macros"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
-dependencies = [
- "hex",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "logos-blockchain-common-http-client"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
-dependencies = [
- "futures",
- "hex",
- "log",
- "logos-blockchain-chain-broadcast-service 0.0.0",
- "logos-blockchain-chain-service 0.0.0",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-http-api-common 0.0.0",
- "logos-blockchain-key-management-system-keys 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "thiserror 2.0.19",
- "tokio-util",
- "url",
+ "bytes",
+ "libc",
 ]
 
 [[package]]
@@ -6369,36 +6764,29 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-core"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-common-http-client"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "ark-ff 0.5.0",
- "bincode",
- "blake2",
- "bytes",
- "const-hex",
+ "futures",
  "hex",
- "logos-blockchain-blake2btree",
- "logos-blockchain-blend-proofs 0.0.0",
- "logos-blockchain-codec",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-key-management-system-keys 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-mmr 0.0.0",
- "logos-blockchain-poc 0.0.0",
- "logos-blockchain-pol 0.0.0",
- "logos-blockchain-poseidon2 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "logos-blockchain-utxotree 0.0.0",
- "multiaddr",
- "num-bigint",
+ "log",
+ "logos-blockchain-chain-broadcast-service 0.4.0",
+ "logos-blockchain-chain-service 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-http-api-common 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-sdp-service",
+ "logos-blockchain-utils 0.4.0",
+ "logos-blockchain-version",
+ "reqwest 0.12.28",
  "serde",
- "strum",
+ "serde_json",
  "thiserror 2.0.19",
- "time",
- "tracing",
+ "tokio-util",
+ "url",
 ]
 
 [[package]]
@@ -6425,7 +6813,7 @@ dependencies = [
  "logos-blockchain-poseidon2 0.2.1",
  "logos-blockchain-utils 0.2.1",
  "logos-blockchain-utxotree 0.2.1",
- "multiaddr",
+ "multiaddr 0.18.2",
  "nom 8.0.0",
  "num-bigint",
  "rand 0.8.7",
@@ -6440,20 +6828,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-cryptarchia-engine"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-core"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "logos-blockchain-codec",
- "logos-blockchain-pol 0.0.0",
- "logos-blockchain-utils 0.0.0",
+ "ark-ff 0.5.0",
+ "bincode",
+ "blake2",
+ "bytes",
+ "hex",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-blend-proofs 0.4.0",
+ "logos-blockchain-cryptarchia-engine 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-mmr 0.4.0",
+ "logos-blockchain-poc 0.4.0",
+ "logos-blockchain-pol 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "logos-blockchain-time",
+ "logos-blockchain-utils 0.4.0",
+ "logos-blockchain-utxotree 0.4.0",
+ "logos-blockchain-zksign 0.4.0",
+ "multiaddr 0.19.1",
+ "num-bigint",
  "rpds",
  "serde",
- "serde_with",
+ "strum",
  "thiserror 2.0.19",
  "time",
- "tokio",
  "tracing",
+ "utoipa 6.0.0",
 ]
 
 [[package]]
@@ -6472,21 +6878,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-cryptarchia-sync"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-cryptarchia-engine"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "bytes",
- "futures",
- "libp2p",
- "libp2p-stream",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "rand 0.8.7",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-pol 0.4.0",
+ "logos-blockchain-time",
+ "logos-blockchain-utils 0.4.0",
+ "rpds",
  "serde",
- "serde_with",
  "thiserror 2.0.19",
- "tokio",
  "tracing",
 ]
 
@@ -6496,8 +6898,8 @@ version = "0.2.1"
 dependencies = [
  "bytes",
  "futures",
- "libp2p",
- "libp2p-stream",
+ "libp2p 0.55.0",
+ "libp2p-stream 0.3.0-alpha",
  "libp2p-swarm-test",
  "logos-blockchain-core 0.2.1",
  "logos-blockchain-cryptarchia-engine 0.2.1",
@@ -6510,31 +6912,34 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-dynamic-merkle"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-cryptarchia-sync"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "rpds",
+ "bytes",
+ "educe 0.7.6",
+ "futures",
+ "libp2p 0.57.1",
+ "libp2p-stream 0.5.0-alpha",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-engine 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "rand 0.8.7",
  "serde",
+ "serde_with",
+ "thiserror 2.0.19",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
-name = "logos-blockchain-groth16"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-dynamic-merkle"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "ark-bn254",
- "ark-ec",
- "ark-ff 0.5.0",
- "ark-groth16",
- "ark-serialize 0.5.0",
- "generic-array 1.4.4",
- "hex",
- "num-bigint",
- "rand 0.8.7",
  "serde",
- "serde_json",
- "thiserror 2.0.19",
 ]
 
 [[package]]
@@ -6556,31 +6961,32 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-http-api-common"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-groth16"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "axum",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-key-management-system-keys 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-tracing 0.0.0",
+ "ark-bn254",
+ "ark-ec",
+ "ark-ff 0.5.0",
+ "ark-groth16",
+ "ark-relations",
+ "ark-serialize 0.5.0",
+ "generic-array 1.4.4",
+ "hex",
+ "logos-blockchain-utils 0.4.0",
+ "num-bigint",
+ "rand 0.8.7",
+ "rayon",
  "serde",
  "serde_json",
- "serde_urlencoded",
- "serde_with",
- "time",
- "tracing",
- "url",
- "utoipa",
- "validator",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
 name = "logos-blockchain-http-api-common"
 version = "0.2.1"
 dependencies = [
- "axum",
+ "axum 0.7.9",
  "logos-blockchain-core 0.2.1",
  "logos-blockchain-key-management-system-keys 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
@@ -6594,36 +7000,29 @@ dependencies = [
  "tokio",
  "tracing",
  "url",
- "utoipa",
+ "utoipa 4.2.3",
  "validator",
 ]
 
 [[package]]
-name = "logos-blockchain-key-management-system-keys"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-http-api-common"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "async-trait",
- "bytes",
- "ed25519-dalek",
- "generic-array 1.4.4",
- "hex",
- "logos-blockchain-codec",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-key-management-system-macros 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-poseidon2 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "logos-blockchain-zksign 0.0.0",
- "num-bigint",
- "rand_core 0.6.4",
+ "axum 0.8.9",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-tracing 0.4.0",
  "serde",
- "subtle",
- "thiserror 2.0.19",
- "tokio",
+ "serde_json",
+ "serde_urlencoded",
+ "serde_with",
+ "time",
  "tracing",
- "x25519-dalek",
- "zeroize",
+ "url",
+ "utoipa 6.0.0",
+ "validator",
 ]
 
 [[package]]
@@ -6632,7 +7031,7 @@ version = "0.2.1"
 dependencies = [
  "async-trait",
  "bytes",
- "ed25519-dalek",
+ "ed25519-dalek 2.2.0",
  "generic-array 1.4.4",
  "hex",
  "logos-blockchain-groth16 0.2.1",
@@ -6656,9 +7055,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "logos-blockchain-key-management-system-keys"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "arbitrary-int",
+ "async-trait",
+ "bip39",
+ "blake2",
+ "bytes",
+ "ed25519-dalek 2.2.0",
+ "generic-array 1.4.4",
+ "hex",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-key-management-system-macros 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "logos-blockchain-zksign 0.4.0",
+ "num-bigint",
+ "rand_core 0.6.4",
+ "serde",
+ "subtle",
+ "thiserror 2.0.19",
+ "tracing",
+ "x25519-dalek",
+ "zeroize",
+]
+
+[[package]]
 name = "logos-blockchain-key-management-system-macros"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+version = "0.2.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6667,7 +7095,8 @@ dependencies = [
 
 [[package]]
 name = "logos-blockchain-key-management-system-macros"
-version = "0.2.1"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6691,17 +7120,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "logos-blockchain-key-management-system-operators"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "async-trait",
+ "logos-blockchain-blend-proofs 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "logos-blockchain-utxotree 0.4.0",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "logos-blockchain-key-management-system-service"
 version = "0.2.1"
 dependencies = [
  "async-trait",
  "bytes",
  "logos-blockchain-key-management-system-keys 0.2.1",
- "logos-blockchain-key-management-system-operators",
+ "logos-blockchain-key-management-system-operators 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-tracing 0.2.1",
  "num-bigint",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
  "rand 0.8.7",
  "serde",
  "serde_yaml",
@@ -6711,28 +7158,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-ledger"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-key-management-system-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "derivative",
- "logos-blockchain-blend-crypto 0.0.0",
- "logos-blockchain-blend-message 0.0.0",
- "logos-blockchain-blend-proofs 0.0.0",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-key-management-system-keys 0.0.0",
- "logos-blockchain-mmr 0.0.0",
- "logos-blockchain-pol 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "logos-blockchain-utxotree 0.0.0",
- "num-bigint",
- "rand 0.8.7",
- "rpds",
+ "async-trait",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-key-management-system-operators 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-tracing 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "overwatch 0.2.0",
  "serde",
- "serde_arrays",
  "thiserror 2.0.19",
+ "tokio",
  "tracing",
 ]
 
@@ -6762,32 +7201,32 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-libp2p"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-ledger"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "async-trait",
- "backon",
- "blake2",
- "either",
- "futures",
- "hex",
- "igd-next 0.16.2",
- "libp2p",
- "logos-blockchain-cryptarchia-sync 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "multiaddr",
- "natpmp",
- "netdev",
- "num_enum",
+ "educe 0.7.6",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-blend-crypto 0.4.0",
+ "logos-blockchain-blend-message 0.4.0",
+ "logos-blockchain-blend-proofs 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-engine 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-mmr 0.4.0",
+ "logos-blockchain-pol 0.4.0",
+ "logos-blockchain-time",
+ "logos-blockchain-utils 0.4.0",
+ "logos-blockchain-utxotree 0.4.0",
+ "num-bigint",
  "rand 0.8.7",
+ "rpds",
  "serde",
- "serde_with",
+ "serde_arrays",
  "thiserror 2.0.19",
- "tokio",
  "tracing",
- "zerocopy",
 ]
 
 [[package]]
@@ -6801,12 +7240,12 @@ dependencies = [
  "futures",
  "hex",
  "igd-next 0.16.2",
- "libp2p",
+ "libp2p 0.55.0",
  "libp2p-swarm-test",
  "logos-blockchain-cryptarchia-sync 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-utils 0.2.1",
- "multiaddr",
+ "multiaddr 0.18.2",
  "natpmp",
  "netdev",
  "num_enum",
@@ -6822,11 +7261,34 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-log-targets"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-libp2p"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "logos-blockchain-log-targets-macros 0.0.0",
+ "async-trait",
+ "backon",
+ "blake2",
+ "either",
+ "futures",
+ "hex",
+ "hickory-resolver 0.26.4",
+ "igd-next 0.16.2",
+ "libp2p 0.57.1",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-sync 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "multiaddr 0.19.1",
+ "natpmp",
+ "netdev",
+ "num_enum",
+ "rand 0.10.2",
+ "serde",
+ "serde_with",
+ "thiserror 2.0.19",
+ "tokio",
+ "tracing",
+ "zerocopy",
 ]
 
 [[package]]
@@ -6837,13 +7299,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-log-targets-macros"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-log-targets"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
+ "logos-blockchain-log-targets-macros 0.4.0",
 ]
 
 [[package]]
@@ -6856,25 +7316,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-merkle-tree"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-log-targets-macros"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "logos-blockchain-dynamic-merkle",
- "rpds",
- "serde",
- "thiserror 2.0.19",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]
-name = "logos-blockchain-mmr"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-merkle-tree"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "ark-ff 0.5.0",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-poseidon2 0.0.0",
- "logos-blockchain-utils 0.0.0",
+ "logos-blockchain-dynamic-merkle",
  "rpds",
  "serde",
  "thiserror 2.0.19",
@@ -6895,25 +7351,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-network-service"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-mmr"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "async-trait",
- "futures",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-cryptarchia-sync 0.0.0",
- "logos-blockchain-libp2p 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-tracing 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
- "rand 0.8.7",
- "rand_chacha 0.3.1",
+ "ark-ff 0.5.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "rpds",
  "serde",
- "tokio",
- "tokio-stream",
- "tracing",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
@@ -6929,7 +7377,7 @@ dependencies = [
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-tracing 0.2.1",
  "logos-blockchain-utils 0.2.1",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
  "rand 0.8.7",
  "rand_chacha 0.3.1",
  "serde",
@@ -6937,23 +7385,32 @@ dependencies = [
  "tokio-stream",
  "tracing",
  "tracing-subscriber 0.3.23",
- "utoipa",
+ "utoipa 4.2.3",
 ]
 
 [[package]]
-name = "logos-blockchain-poc"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-network-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "logos-blockchain-circuits-poc-sys",
- "logos-blockchain-circuits-prover 0.0.0",
- "logos-blockchain-circuits-types",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-proofs-error 0.0.0",
- "num-bigint",
+ "async-trait",
+ "educe 0.7.6",
+ "futures",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-sync 0.4.0",
+ "logos-blockchain-libp2p 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-services-utils 0.4.0",
+ "logos-blockchain-time",
+ "logos-blockchain-time-service 0.4.0",
+ "logos-blockchain-tracing 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "overwatch 0.2.0",
+ "rand 0.10.2",
+ "rand 0.8.7",
  "serde",
- "serde_json",
+ "tokio",
+ "tokio-stream",
  "tracing",
 ]
 
@@ -6962,9 +7419,9 @@ name = "logos-blockchain-poc"
 version = "0.2.1"
 dependencies = [
  "divan",
- "logos-blockchain-circuits-poc-sys",
+ "logos-blockchain-circuits-poc-sys 0.5.3",
  "logos-blockchain-circuits-prover 0.2.1",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-types 0.5.3",
  "logos-blockchain-groth16 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-proofs-error 0.2.1",
@@ -6975,20 +7432,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-pol"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-poc"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "astro-float",
- "logos-blockchain-circuits-pol-sys",
- "logos-blockchain-circuits-prover 0.0.0",
- "logos-blockchain-circuits-types",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-proofs-error 0.0.0",
- "logos-blockchain-utils 0.0.0",
+ "logos-blockchain-circuits-poc-sys 0.5.7",
+ "logos-blockchain-circuits-prover 0.4.0",
+ "logos-blockchain-circuits-types 0.5.7",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-proofs-error 0.4.0",
  "num-bigint",
- "num-traits",
+ "rayon",
  "serde",
  "serde_json",
  "tracing",
@@ -7000,9 +7455,9 @@ version = "0.2.1"
 dependencies = [
  "astro-float",
  "divan",
- "logos-blockchain-circuits-pol-sys",
+ "logos-blockchain-circuits-pol-sys 0.5.3",
  "logos-blockchain-circuits-prover 0.2.1",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-types 0.5.3",
  "logos-blockchain-groth16 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-proofs-error 0.2.1",
@@ -7015,21 +7470,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-poq"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-pol"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "logos-blockchain-circuits-poq-sys",
- "logos-blockchain-circuits-prover 0.0.0",
- "logos-blockchain-circuits-types",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-pol 0.0.0",
- "logos-blockchain-proofs-error 0.0.0",
+ "astro-float",
+ "logos-blockchain-circuits-pol-sys 0.5.7",
+ "logos-blockchain-circuits-prover 0.4.0",
+ "logos-blockchain-circuits-types 0.5.7",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-proofs-error 0.4.0",
+ "logos-blockchain-utils 0.4.0",
  "num-bigint",
+ "num-traits",
  "serde",
  "serde_json",
- "thiserror 2.0.19",
  "tracing",
 ]
 
@@ -7038,9 +7494,9 @@ name = "logos-blockchain-poq"
 version = "0.2.1"
 dependencies = [
  "divan",
- "logos-blockchain-circuits-poq-sys",
+ "logos-blockchain-circuits-poq-sys 0.5.3",
  "logos-blockchain-circuits-prover 0.2.1",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-types 0.5.3",
  "logos-blockchain-groth16 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-pol 0.2.1",
@@ -7054,60 +7510,84 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-poseidon2"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-poq"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "ark-bn254",
- "ark-ff 0.5.0",
- "jf-poseidon2",
+ "logos-blockchain-circuits-poq-sys 0.5.7",
+ "logos-blockchain-circuits-prover 0.4.0",
+ "logos-blockchain-circuits-types 0.5.7",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-pol 0.4.0",
+ "logos-blockchain-proofs-error 0.4.0",
  "num-bigint",
-]
-
-[[package]]
-name = "logos-blockchain-poseidon2"
-version = "0.2.1"
-dependencies = [
- "ark-bn254",
- "ark-ff 0.5.0",
- "jf-poseidon2",
- "num-bigint",
-]
-
-[[package]]
-name = "logos-blockchain-proofs-error"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
-dependencies = [
- "logos-blockchain-circuits-types",
- "logos-blockchain-groth16 0.0.0",
+ "serde",
  "serde_json",
- "thiserror 2.0.19",
+ "tracing",
+]
+
+[[package]]
+name = "logos-blockchain-poseidon2"
+version = "0.2.1"
+dependencies = [
+ "ark-bn254",
+ "ark-ff 0.5.0",
+ "jf-poseidon2",
+ "num-bigint",
+]
+
+[[package]]
+name = "logos-blockchain-poseidon2"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "ark-bn254",
+ "ark-ff 0.5.0",
+ "jf-poseidon2",
+ "num-bigint",
 ]
 
 [[package]]
 name = "logos-blockchain-proofs-error"
 version = "0.2.1"
 dependencies = [
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-types 0.5.3",
  "logos-blockchain-groth16 0.2.1",
  "serde_json",
  "thiserror 2.0.19",
 ]
 
 [[package]]
-name = "logos-blockchain-services-utils"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-proofs-error"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "logos-blockchain-circuits-types 0.5.7",
+ "logos-blockchain-groth16 0.4.0",
+ "serde_json",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "logos-blockchain-sdp-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "async-trait",
- "bytes",
- "futures",
- "log",
- "logos-blockchain-log-targets 0.0.0",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
+ "logos-blockchain-chain-service 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-key-management-system-keys 0.4.0",
+ "logos-blockchain-ledger 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-services-utils 0.4.0",
+ "logos-blockchain-tracing 0.4.0",
+ "overwatch 0.2.0",
  "serde",
  "thiserror 2.0.19",
+ "time",
+ "tokio",
+ "tokio-stream",
  "tracing",
 ]
 
@@ -7119,8 +7599,8 @@ dependencies = [
  "futures",
  "log",
  "logos-blockchain-log-targets 0.2.1",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
- "overwatch-derive 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
+ "overwatch-derive 0.1.0",
  "serde",
  "serde_json",
  "thiserror 2.0.19",
@@ -7129,20 +7609,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-storage-service"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-services-utils"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "async-trait",
  "bytes",
  "futures",
- "logos-blockchain-core 0.0.0",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-services-utils 0.0.0",
- "logos-blockchain-tracing 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
+ "log",
+ "logos-blockchain-log-targets 0.4.0",
+ "overwatch 0.2.0",
  "serde",
  "thiserror 2.0.19",
  "tokio",
@@ -7160,7 +7636,7 @@ dependencies = [
  "logos-blockchain-cryptarchia-engine 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-tracing 0.2.1",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
  "rocksdb",
  "serde",
  "tempfile",
@@ -7170,26 +7646,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-time-service"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-storage-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "async-trait",
+ "bytes",
  "futures",
- "log",
- "logos-blockchain-cryptarchia-engine 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-tracing 0.0.0",
- "logos-blockchain-utils 0.0.0",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-cryptarchia-engine 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-services-utils 0.4.0",
+ "logos-blockchain-tracing 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "overwatch 0.2.0",
+ "rocksdb",
  "serde",
- "serde_with",
- "sntpc",
+ "thiserror 2.0.19",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "logos-blockchain-time"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-utils 0.4.0",
+ "serde",
  "thiserror 2.0.19",
  "time",
- "tokio",
- "tokio-stream",
- "tracing",
 ]
 
 [[package]]
@@ -7203,7 +7691,30 @@ dependencies = [
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-tracing 0.2.1",
  "logos-blockchain-utils 0.2.1",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
+ "serde",
+ "serde_with",
+ "sntpc",
+ "thiserror 2.0.19",
+ "time",
+ "tokio",
+ "tokio-stream",
+ "tracing",
+]
+
+[[package]]
+name = "logos-blockchain-time-service"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "async-trait",
+ "futures",
+ "log",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-time",
+ "logos-blockchain-tracing 0.4.0",
+ "logos-blockchain-utils 0.4.0",
+ "overwatch 0.2.0",
  "serde",
  "serde_with",
  "sntpc",
@@ -7216,17 +7727,16 @@ dependencies = [
 
 [[package]]
 name = "logos-blockchain-tracing"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+version = "0.2.1"
 dependencies = [
  "flate2",
- "logos-blockchain-log-targets 0.0.0",
- "opentelemetry",
- "opentelemetry-appender-tracing",
- "opentelemetry-http",
- "opentelemetry-otlp",
- "opentelemetry-semantic-conventions",
- "opentelemetry_sdk",
+ "logos-blockchain-log-targets 0.2.1",
+ "opentelemetry 0.31.0",
+ "opentelemetry-appender-tracing 0.31.1",
+ "opentelemetry-http 0.31.0",
+ "opentelemetry-otlp 0.31.1",
+ "opentelemetry-semantic-conventions 0.31.0",
+ "opentelemetry_sdk 0.31.0",
  "rand 0.8.7",
  "serde",
  "tokio",
@@ -7235,24 +7745,26 @@ dependencies = [
  "tracing-appender",
  "tracing-gelf",
  "tracing-loki",
- "tracing-opentelemetry",
+ "tracing-opentelemetry 0.32.1",
  "tracing-subscriber 0.3.23",
  "url",
 ]
 
 [[package]]
 name = "logos-blockchain-tracing"
-version = "0.2.1"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
  "flate2",
- "logos-blockchain-log-targets 0.2.1",
- "opentelemetry",
- "opentelemetry-appender-tracing",
- "opentelemetry-http",
- "opentelemetry-otlp",
- "opentelemetry-semantic-conventions",
- "opentelemetry_sdk",
- "rand 0.8.7",
+ "logos-blockchain-log-targets 0.4.0",
+ "opentelemetry 0.32.0",
+ "opentelemetry-appender-tracing 0.32.0",
+ "opentelemetry-http 0.32.0",
+ "opentelemetry-otlp 0.32.0",
+ "opentelemetry-prometheus",
+ "opentelemetry-semantic-conventions 0.32.1",
+ "opentelemetry_sdk 0.32.1",
+ "prometheus",
  "serde",
  "tokio",
  "tonic",
@@ -7260,34 +7772,9 @@ dependencies = [
  "tracing-appender",
  "tracing-gelf",
  "tracing-loki",
- "tracing-opentelemetry",
+ "tracing-opentelemetry 0.33.0",
  "tracing-subscriber 0.3.23",
  "url",
-]
-
-[[package]]
-name = "logos-blockchain-utils"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
-dependencies = [
- "async-trait",
- "blake2",
- "cipher 0.4.4",
- "const-hex",
- "futures",
- "humantime",
- "logos-blockchain-log-targets 0.0.0",
- "multiaddr",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
- "rand 0.8.7",
- "serde",
- "serde_ignored",
- "serde_with",
- "serde_yaml",
- "thiserror 2.0.19",
- "time",
- "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -7303,7 +7790,7 @@ dependencies = [
  "humantime",
  "logos-blockchain-log-targets 0.2.1",
  "nistrs",
- "overwatch 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch 0.1.0",
  "rand 0.8.7",
  "rand_chacha 0.3.1",
  "serde",
@@ -7319,16 +7806,27 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-utxotree"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-utils"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "ark-ff 0.5.0",
- "logos-blockchain-dynamic-merkle",
- "logos-blockchain-merkle-tree",
- "logos-blockchain-poseidon2 0.0.0",
- "rpds",
+ "async-trait",
+ "const-hex",
+ "futures",
+ "humantime",
+ "indexmap 2.14.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "multiaddr 0.19.1",
+ "overwatch 0.2.0",
  "serde",
+ "serde_ignored",
+ "serde_with",
+ "serde_yaml",
+ "thiserror 2.0.19",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa 6.0.0",
 ]
 
 [[package]]
@@ -7348,23 +7846,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "logos-blockchain-zksign"
-version = "0.0.0"
-source = "git+https://github.com/logos-blockchain/logos-blockchain.git?rev=e2a1c3b7ef2191c224f998b94332c5926c789f9d#e2a1c3b7ef2191c224f998b94332c5926c789f9d"
+name = "logos-blockchain-utxotree"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
 dependencies = [
- "logos-blockchain-circuits-prover 0.0.0",
- "logos-blockchain-circuits-signature-sys",
- "logos-blockchain-circuits-types",
- "logos-blockchain-groth16 0.0.0",
- "logos-blockchain-log-targets 0.0.0",
- "logos-blockchain-poseidon2 0.0.0",
- "logos-blockchain-proofs-error 0.0.0",
- "num-bigint",
+ "ark-ff 0.5.0",
+ "logos-blockchain-dynamic-merkle",
+ "logos-blockchain-merkle-tree",
+ "logos-blockchain-poseidon2 0.4.0",
+ "rpds",
  "serde",
- "serde-big-array",
- "serde_json",
- "thiserror 2.0.19",
- "tracing",
+]
+
+[[package]]
+name = "logos-blockchain-version"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "serde",
+ "utoipa 6.0.0",
 ]
 
 [[package]]
@@ -7373,8 +7873,8 @@ version = "0.2.1"
 dependencies = [
  "divan",
  "logos-blockchain-circuits-prover 0.2.1",
- "logos-blockchain-circuits-signature-sys",
- "logos-blockchain-circuits-types",
+ "logos-blockchain-circuits-signature-sys 0.5.3",
+ "logos-blockchain-circuits-types 0.5.3",
  "logos-blockchain-groth16 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "logos-blockchain-poseidon2 0.2.1",
@@ -7382,6 +7882,27 @@ dependencies = [
  "num-bigint",
  "rand 0.8.7",
  "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+ "tracing",
+]
+
+[[package]]
+name = "logos-blockchain-zksign"
+version = "0.4.0"
+source = "git+https://github.com/logos-blockchain/logos-blockchain.git?tag=0.4.0#445493b010c45601f4f38fb99e4b124f0668aa1c"
+dependencies = [
+ "logos-blockchain-circuits-prover 0.4.0",
+ "logos-blockchain-circuits-signature-sys 0.5.7",
+ "logos-blockchain-circuits-types 0.5.7",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-poseidon2 0.4.0",
+ "logos-blockchain-proofs-error 0.4.0",
+ "num-bigint",
+ "rayon",
+ "serde",
+ "serde-big-array",
  "serde_json",
  "thiserror 2.0.19",
  "tracing",
@@ -7398,7 +7919,7 @@ dependencies = [
  "logos-blockchain-core 0.2.1",
  "logos-blockchain-groth16 0.2.1",
  "logos-blockchain-http-api-common 0.2.1",
- "logos-blockchain-key-management-system-service",
+ "logos-blockchain-key-management-system-service 0.2.1",
  "logos-blockchain-log-targets 0.2.1",
  "num-bigint",
  "rand 0.8.7",
@@ -7406,6 +7927,32 @@ dependencies = [
  "rpds",
  "serde",
  "thiserror 2.0.19",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "logos-blockchain-zone-sdk"
+version = "0.2.1"
+source = "git+https://github.com/logos-blockchain/logos-zone-sdk.git?tag=v0.2.1#eadf3eb16191064b58e8e86e0de932a935ad26ce"
+dependencies = [
+ "async-trait",
+ "futures",
+ "hex",
+ "logos-blockchain-binary-codec",
+ "logos-blockchain-common-http-client 0.4.0",
+ "logos-blockchain-core 0.4.0",
+ "logos-blockchain-groth16 0.4.0",
+ "logos-blockchain-http-api-common 0.4.0",
+ "logos-blockchain-key-management-system-service 0.4.0",
+ "logos-blockchain-log-targets 0.4.0",
+ "logos-blockchain-time",
+ "rand 0.8.7",
+ "reqwest 0.12.28",
+ "rpds",
+ "serde",
+ "thiserror 2.0.19",
+ "time",
  "tokio",
  "tracing",
 ]
@@ -7518,6 +8065,12 @@ name = "matchit"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e7465ac9959cc2b1404e8e2367b43684a6d13790fe23056cc8c6c5a6b7bcb94"
+
+[[package]]
+name = "matchit"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47e1ffaa40ddd1f3ed91f717a33c8c0ee23fff369e3aa8772b9605cc1d22f4c3"
 
 [[package]]
 name = "matrixmultiply"
@@ -7655,7 +8208,26 @@ dependencies = [
  "arrayref",
  "byteorder",
  "data-encoding",
- "libp2p-identity",
+ "libp2p-identity 0.2.14",
+ "multibase",
+ "multihash",
+ "percent-encoding",
+ "serde",
+ "static_assertions",
+ "unsigned-varint 0.8.0",
+ "url",
+]
+
+[[package]]
+name = "multiaddr"
+version = "0.19.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd707c05eadfb37577f01cbec206726feeecf0b9edea259aee6fc9bc541ee253"
+dependencies = [
+ "byteorder",
+ "bytes",
+ "data-encoding",
+ "libp2p-identity 0.3.1",
  "multibase",
  "multihash",
  "percent-encoding",
@@ -7709,6 +8281,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "multistream-select"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1365a5fcbeb5c688f3c849229d06692e27c9af0c16c3126bd1589b680aa39f88"
+dependencies = [
+ "bytes",
+ "futures",
+ "pin-project",
+ "smallvec",
+ "tracing",
+ "unsigned-varint 0.8.0",
+]
+
+[[package]]
 name = "nalgebra"
 version = "0.27.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7748,6 +8334,12 @@ dependencies = [
  "netdev",
  "tokio",
 ]
+
+[[package]]
+name = "ndk-context"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b"
 
 [[package]]
 name = "netdev"
@@ -8094,6 +8686,10 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+dependencies = [
+ "critical-section",
+ "portable-atomic",
+]
 
 [[package]]
 name = "once_cell_polyfill"
@@ -8133,12 +8729,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "opentelemetry"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0142c63252a9e054e68a4c61a5778f7b14f576274d593f8ce883d191a099682"
+dependencies = [
+ "futures-core",
+ "futures-sink",
+ "js-sys",
+ "pin-project-lite",
+ "thiserror 2.0.19",
+ "tracing",
+]
+
+[[package]]
 name = "opentelemetry-appender-tracing"
 version = "0.31.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ef6a1ac5ca3accf562b8c306fa8483c85f4390f768185ab775f242f7fe8fdcc2"
 dependencies = [
- "opentelemetry",
+ "opentelemetry 0.31.0",
+ "tracing",
+ "tracing-core",
+ "tracing-subscriber 0.3.23",
+]
+
+[[package]]
+name = "opentelemetry-appender-tracing"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2c0080f0dc1d7c786f467cd85a4e395fcab11ee852004f39a29a18ab7c25d837"
+dependencies = [
+ "opentelemetry 0.32.0",
  "tracing",
  "tracing-core",
  "tracing-subscriber 0.3.23",
@@ -8153,8 +8775,21 @@ dependencies = [
  "async-trait",
  "bytes",
  "http 1.4.2",
- "opentelemetry",
+ "opentelemetry 0.31.0",
  "reqwest 0.12.28",
+]
+
+[[package]]
+name = "opentelemetry-http"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5683015d09e2df236ef005b17f6f196f0d5f6313c4fa43a7b6a53b52776e4331"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "http 1.4.2",
+ "opentelemetry 0.32.0",
+ "reqwest 0.13.5",
 ]
 
 [[package]]
@@ -8164,10 +8799,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f69cd6acbb9af919df949cd1ec9e5e7fdc2ef15d234b6b795aaa525cc02f71f"
 dependencies = [
  "http 1.4.2",
- "opentelemetry",
- "opentelemetry-http",
- "opentelemetry-proto",
- "opentelemetry_sdk",
+ "opentelemetry 0.31.0",
+ "opentelemetry-http 0.31.0",
+ "opentelemetry-proto 0.31.0",
+ "opentelemetry_sdk 0.31.0",
  "prost 0.14.4",
  "reqwest 0.12.28",
  "thiserror 2.0.19",
@@ -8176,13 +8811,57 @@ dependencies = [
 ]
 
 [[package]]
+name = "opentelemetry-otlp"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9966929966d17620d7c316c643ba62631826e10021409357772d5eea84f62c35"
+dependencies = [
+ "http 1.4.2",
+ "opentelemetry 0.32.0",
+ "opentelemetry-http 0.32.0",
+ "opentelemetry-proto 0.32.0",
+ "opentelemetry_sdk 0.32.1",
+ "prost 0.14.4",
+ "reqwest 0.13.5",
+ "thiserror 2.0.19",
+ "tokio",
+ "tonic",
+ "tonic-types",
+]
+
+[[package]]
+name = "opentelemetry-prometheus"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2c0359983e7f79cf33c9abd89e5d7ddf67c46c419d0148598022d70e70c01aba"
+dependencies = [
+ "once_cell",
+ "opentelemetry 0.32.0",
+ "opentelemetry_sdk 0.32.1",
+ "prometheus",
+]
+
+[[package]]
 name = "opentelemetry-proto"
 version = "0.31.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a7175df06de5eaee9909d4805a3d07e28bb752c34cab57fa9cff549da596b30f"
 dependencies = [
- "opentelemetry",
- "opentelemetry_sdk",
+ "opentelemetry 0.31.0",
+ "opentelemetry_sdk 0.31.0",
+ "prost 0.14.4",
+ "tonic",
+ "tonic-prost",
+]
+
+[[package]]
+name = "opentelemetry-proto"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "56d658ba1faf63f7b9c492cfbe6e0ec365440a16132d3270c1065f7b33f1b638"
+dependencies = [
+ "opentelemetry 0.32.0",
+ "opentelemetry_sdk 0.32.1",
  "prost 0.14.4",
  "tonic",
  "tonic-prost",
@@ -8195,6 +8874,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e62e29dfe041afb8ed2a6c9737ab57db4907285d999ef8ad3a59092a36bdc846"
 
 [[package]]
+name = "opentelemetry-semantic-conventions"
+version = "0.32.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c913ac17a6c451661ee255f4625d143e51647ae78ebd969b75e41c4442f4fe47"
+
+[[package]]
 name = "opentelemetry_sdk"
 version = "0.31.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8203,8 +8888,26 @@ dependencies = [
  "futures-channel",
  "futures-executor",
  "futures-util",
- "opentelemetry",
+ "opentelemetry 0.31.0",
  "percent-encoding",
+ "rand 0.9.5",
+ "thiserror 2.0.19",
+ "tokio",
+ "tokio-stream",
+]
+
+[[package]]
+name = "opentelemetry_sdk"
+version = "0.32.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b59f80e1ac4d5ff7a2db8fb6c80badb7f0f3f858211fba08dd9aaec750894f9"
+dependencies = [
+ "futures-channel",
+ "futures-executor",
+ "futures-util",
+ "opentelemetry 0.32.0",
+ "percent-encoding",
+ "portable-atomic",
  "rand 0.9.5",
  "thiserror 2.0.19",
  "tokio",
@@ -8234,17 +8937,31 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "borsh 1.8.0",
+ "clock_core",
  "common 0.1.0",
- "hex",
- "lee",
  "lee_core",
+ "oracle_prices_core",
+ "oracle_prices_program",
  "sequencer_service_rpc",
- "serde",
- "spel-framework",
- "spel-framework-core",
- "tiny-keccak",
  "tokio",
  "wallet",
+]
+
+[[package]]
+name = "oracle_prices_core"
+version = "0.1.0"
+dependencies = [
+ "borsh 1.8.0",
+]
+
+[[package]]
+name = "oracle_prices_program"
+version = "0.1.0"
+dependencies = [
+ "borsh 1.8.0",
+ "clock_core",
+ "lee_core",
+ "oracle_prices_core",
 ]
 
 [[package]]
@@ -8254,16 +8971,11 @@ dependencies = [
  "anyhow",
  "borsh 1.8.0",
  "common 0.1.0",
- "hex",
- "lee",
  "lee_core",
  "oracle_register_core",
+ "oracle_register_program",
  "sequencer_service_rpc",
- "serde",
- "spel-framework",
- "spel-framework-core",
- "tiny-keccak",
- "tokio",
+ "token_core",
  "wallet",
 ]
 
@@ -8272,10 +8984,17 @@ name = "oracle_register_core"
 version = "0.1.0"
 dependencies = [
  "borsh 1.8.0",
- "rs_merkle",
- "serde",
- "spel-framework-macros",
  "tiny-keccak",
+]
+
+[[package]]
+name = "oracle_register_program"
+version = "0.1.0"
+dependencies = [
+ "borsh 1.8.0",
+ "lee_core",
+ "oracle_register_core",
+ "token_core",
 ]
 
 [[package]]
@@ -8285,7 +9004,7 @@ source = "git+https://github.com/logos-co/Overwatch?rev=448c192#448c192895b8311c
 dependencies = [
  "async-trait",
  "futures",
- "overwatch-derive 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=448c192)",
+ "overwatch-derive 0.1.0",
  "thiserror 2.0.19",
  "tokio",
  "tokio-stream",
@@ -8295,12 +9014,12 @@ dependencies = [
 
 [[package]]
 name = "overwatch"
-version = "0.1.0"
-source = "git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e#ae887f41f5a626c341179026ad7f03953ff2072e"
+version = "0.2.0"
+source = "git+https://github.com/logos-co/Overwatch.git?rev=f25266fb32b3c0651fdc7c368db8d66a544dcf68#f25266fb32b3c0651fdc7c368db8d66a544dcf68"
 dependencies = [
  "async-trait",
  "futures",
- "overwatch-derive 0.1.0 (git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e)",
+ "overwatch-derive 0.2.0",
  "thiserror 2.0.19",
  "tokio",
  "tokio-stream",
@@ -8322,8 +9041,8 @@ dependencies = [
 
 [[package]]
 name = "overwatch-derive"
-version = "0.1.0"
-source = "git+https://github.com/logos-co/Overwatch?rev=ae887f41f5a626c341179026ad7f03953ff2072e#ae887f41f5a626c341179026ad7f03953ff2072e"
+version = "0.2.0"
+source = "git+https://github.com/logos-co/Overwatch.git?rev=f25266fb32b3c0651fdc7c368db8d66a544dcf68#f25266fb32b3c0651fdc7c368db8d66a544dcf68"
 dependencies = [
  "convert_case 0.8.0",
  "manyhow",
@@ -8390,39 +9109,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "password-hash"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "346f04948ba92c43e8469c1ee6736c7563d71012b17d40745260fe106aac2166"
+dependencies = [
+ "base64ct",
+ "rand_core 0.6.4",
+ "subtle",
+]
+
+[[package]]
 name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
-
-[[package]]
-name = "pbkdf2"
-version = "0.13.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629"
-dependencies = [
- "digest 0.11.3",
- "hmac 0.13.0",
-]
-
-[[package]]
-name = "pcsc"
-version = "2.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7dd833ecf8967e65934c49d3521a175929839bf6d0e497f3bd0d3a2ca08943da"
-dependencies = [
- "bitflags 2.13.1",
- "pcsc-sys",
-]
-
-[[package]]
-name = "pcsc-sys"
-version = "1.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e14ef017e15d2e5592a9e39a346c1dbaea5120bab7ed7106b210ef58ebd97003"
-dependencies = [
- "pkg-config",
-]
 
 [[package]]
 name = "pem"
@@ -8630,15 +9331,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d20d5497ef88037a52ff98267d066e7f11fcc5e99bbfbd58a42336193aacec3"
 
 [[package]]
-name = "portable-atomic-util"
-version = "0.2.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2a106d1259c23fac8e543272398ae0e3c0b8d33c88ed73d0cc71b0f1d902618"
-dependencies = [
- "portable-atomic",
-]
-
-[[package]]
 name = "postcard"
 version = "1.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8700,6 +9392,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "prefix-trie"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77fe9ec8fb906114b52bc2e9aa142ac11817d0fcd33a32fb2feb94d823ad9a4d"
+dependencies = [
+ "array-const-fn-init",
+ "either",
+ "ipnet",
+ "num-traits",
+ "smallvec",
+]
+
+[[package]]
 name = "prettyplease"
 version = "0.2.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8716,33 +9421,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc0d895b311e3af9902528fbb8f928688abbd95872819320517cc24ca6b2bd08"
 dependencies = [
  "num-integer",
-]
-
-[[package]]
-name = "primefield"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c555a6e4eb7d4e158fcb028c835c3b8642206ddc279b5c6b202ef9a8bdb592f4"
-dependencies = [
- "crypto-bigint 0.7.11",
- "crypto-common 0.2.2",
- "ff 0.14.0",
- "rand_core 0.10.1",
- "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "primeorder"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c9f42978c78a00e3d68f69fc03e57a234debae69da4020a4fb588fcdcd07b06"
-dependencies = [
- "elliptic-curve 0.14.3",
- "once_cell",
- "primefield",
- "serdect 0.4.3",
- "wnaf",
 ]
 
 [[package]]
@@ -8863,12 +9541,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "program_loader_core"
+version = "0.1.0"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
+dependencies = [
+ "borsh 1.8.0",
+ "lee_core",
+ "risc0-binfmt",
+ "risc0-zkos-v1compat",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "programs"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
+ "borsh 1.8.0",
+ "bridge_core",
  "build_utils",
+ "clock_core",
+ "fee_core",
  "lee",
+ "sequencer_stake_core",
+ "system_upgrader_core",
+]
+
+[[package]]
+name = "prometheus"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ca5326d8d0b950a9acd87e6a3f94745394f62e4dae1b1ee22b2bc0c394af43a"
+dependencies = [
+ "cfg-if",
+ "fnv",
+ "lazy_static",
+ "memchr",
+ "parking_lot",
+ "thiserror 2.0.19",
 ]
 
 [[package]]
@@ -8880,7 +9590,19 @@ dependencies = [
  "dtoa",
  "itoa",
  "parking_lot",
- "prometheus-client-derive-encode",
+ "prometheus-client-derive-encode 0.4.2",
+]
+
+[[package]]
+name = "prometheus-client"
+version = "0.25.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d150ad7bf80e60f45769d18a0a8c01028ab8f56355f33ed7bfce3a31f82e696"
+dependencies = [
+ "dtoa",
+ "itoa",
+ "parking_lot",
+ "prometheus-client-derive-encode 0.5.1",
 ]
 
 [[package]]
@@ -8892,6 +9614,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "prometheus-client-derive-encode"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01e34894696ff94f64a20c2c373a6440903e9c2789a303d68ec6e6f953f890e4"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -8958,6 +9691,19 @@ dependencies = [
  "regex",
  "syn 2.0.119",
  "tempfile",
+]
+
+[[package]]
+name = "prost-codec"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1da63327bb7a8c30a2227df7f43379d0a4731a2eb517b0f61416da6c2a3c739"
+dependencies = [
+ "asynchronous-codec",
+ "bytes",
+ "prost 0.14.4",
+ "thiserror 2.0.19",
+ "unsigned-varint 0.8.0",
 ]
 
 [[package]]
@@ -9158,6 +9904,7 @@ checksum = "2f4bfc015262b9df63c8845072ce59068853ff5872180c2ce2f13038b970e560"
 dependencies = [
  "aws-lc-rs",
  "bytes",
+ "fastbloom",
  "getrandom 0.4.3",
  "lru-slab",
  "rand 0.10.2",
@@ -9366,7 +10113,7 @@ dependencies = [
  "ring",
  "rustls-pki-types",
  "time",
- "yasna",
+ "yasna 0.5.2",
 ]
 
 [[package]]
@@ -9458,7 +10205,6 @@ checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
 dependencies = [
  "base64 0.22.1",
  "bytes",
- "futures-channel",
  "futures-core",
  "futures-util",
  "h2",
@@ -9501,7 +10247,9 @@ checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
 dependencies = [
  "base64 0.23.1",
  "bytes",
+ "futures-channel",
  "futures-core",
+ "futures-util",
  "http 1.4.2",
  "http-body",
  "http-body-util",
@@ -9563,16 +10311,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rfc6979"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4a459cddafb3fe76b31fd8f1108007566c40301feb64dc7b54656eb7388172b"
-dependencies = [
- "crypto-bigint 0.7.11",
- "hmac 0.13.0",
-]
-
-[[package]]
 name = "rgb"
 version = "0.8.53"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9597,9 +10335,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-binfmt"
-version = "3.0.5"
+version = "3.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d836c6ad82f4ced7c61d5feedf905a17780312e393aa681d29cc0bbc5131672b"
+checksum = "6b93e36f8e78ea163b0f69c84a2f858ba1c1be27676c2f8c44fda463cac353d1"
 dependencies = [
  "anyhow",
  "borsh 1.8.0",
@@ -9619,9 +10357,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-build"
-version = "3.0.6"
+version = "3.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd8216cdd9f573808a94769767480b06ad1e74ae60841c9582fdf51b8e29ba53"
+checksum = "8d273f3c964b1f350b880ec22bf279a1a48e8d40aa8135c3ad15db714bc0ea84"
 dependencies = [
  "anyhow",
  "cargo_metadata",
@@ -9643,9 +10381,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-circuit-keccak"
-version = "4.0.6"
+version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c731e12429eb4457e1ddc69c56ee7343a1e10b86e4aa55bc8f4d2b13734abb9"
+checksum = "1b7eacd7699646e47b0f4563304feb13ac5e4ea7ba9e48cf5f950328ded10035"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -9659,13 +10397,12 @@ dependencies = [
 
 [[package]]
 name = "risc0-circuit-recursion"
-version = "4.0.5"
+version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40dd640122abcc67d4d4e4f055c68cbc3ad2efb8589c65c2b23d354632971b60"
+checksum = "7669f85fd71e871d4de56bdd5964e951132b4e0be39846982fd8517ee66678a9"
 dependencies = [
  "anyhow",
  "bytemuck",
- "hex",
  "metal",
  "risc0-core",
  "risc0-zkp",
@@ -9674,9 +10411,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-circuit-rv32im"
-version = "4.0.5"
+version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb11231aa4b74bcc0c8d16597893fbd7ea6f6a9ebbc35e16bfd06b467c7ee104"
+checksum = "22ba1052a54888200a31d104e1c560ef6d95965ab8eb801cfa3a3e534b90dca7"
 dependencies = [
  "anyhow",
  "bit-vec",
@@ -9702,9 +10439,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-groth16"
-version = "3.0.5"
+version = "3.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0ca702ea7d0162766defe7ed6a79bda4a747ad9e2684000a6edd14df0a6d1f3"
+checksum = "386b24397b788d034a4c77d8be2f53eb897e663848437ed13e23c43b8a3c8370"
 dependencies = [
  "anyhow",
  "ark-bn254",
@@ -9734,9 +10471,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-zkp"
-version = "3.0.5"
+version = "3.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "21c0c921e5e2d44197940d387a45e29c6165e318b5a168fdfdbd50f50ba03678"
+checksum = "34b077406ce8fcf21a28052958936aa8c8653cd7b00df59a62574811e39bd3ce"
 dependencies = [
  "anyhow",
  "blake2",
@@ -9759,9 +10496,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-zkvm"
-version = "3.0.6"
+version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5d4f24ec767f71a1663a4d24cf9d02b6bfee44c64647cae677227817051007a"
+checksum = "e204f853cb4e40174b1c1fb697cbc79fbd443595311e2d68c33a6a7be7ba6351"
 dependencies = [
  "anyhow",
  "bincode",
@@ -10209,6 +10946,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "rw-stream-sink"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57736c2b47f266c94699b56dc7b4f0a5a669ee87e5ef62bc4a54d8e05945353d"
+dependencies = [
+ "futures",
+ "pin-project",
+ "static_assertions",
+]
+
+[[package]]
 name = "ryu"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10311,25 +11059,11 @@ version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d3e97a565f76233a6003f9f5c54be1d9c5bdfa3eccfb189469f11ec4901c47dc"
 dependencies = [
- "base16ct 0.2.0",
+ "base16ct",
  "der 0.7.10",
  "generic-array 0.14.7",
  "pkcs8 0.10.2",
- "serdect 0.2.0",
- "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "sec1"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d56d437c2f19203ce5f7122e507831de96f3d2d4d3be5af44a0b0a09d8a80e4d"
-dependencies = [
- "base16ct 1.0.0",
- "ctutils",
- "der 0.8.1",
- "hybrid-array",
+ "serdect",
  "subtle",
  "zeroize",
 ]
@@ -10439,6 +11173,12 @@ dependencies = [
 
 [[package]]
 name = "send_wrapper"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f638d531eccd6e23b980caf34876660d38e265409d8e99b397ab71eb3612fad0"
+
+[[package]]
+name = "send_wrapper"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cd0b0ec5f1c1ca621c432a25813d8d60c88abe6d3e08a3eb9cf37d97a0fe3d73"
@@ -10458,11 +11198,11 @@ dependencies = [
  "futures",
  "futures-util",
  "hex",
+ "lee_core",
  "logos-blockchain-common-http-client 0.2.1",
  "logos-blockchain-core 0.2.1",
- "logos-blockchain-key-management-system-service",
- "logos-blockchain-zone-sdk",
- "oracle_prices_client",
+ "logos-blockchain-key-management-system-service 0.2.1",
+ "logos-blockchain-zone-sdk 0.2.1",
  "oracle_register_client",
  "prost 0.14.4",
  "prost-build",
@@ -10476,7 +11216,6 @@ dependencies = [
  "serde_json",
  "serial_test",
  "sha2 0.11.0",
- "spel-framework",
  "tempfile",
  "thiserror 2.0.19",
  "tokio",
@@ -10487,28 +11226,39 @@ dependencies = [
  "tracing-subscriber 0.3.23",
  "url",
  "uuid",
- "wallet",
 ]
 
 [[package]]
 name = "sequencer_service_protocol"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "common 0.1.0",
  "hex",
  "lee",
  "lee_core",
+ "serde",
  "serde_with",
 ]
 
 [[package]]
 name = "sequencer_service_rpc"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "jsonrpsee",
  "sequencer_service_protocol",
+]
+
+[[package]]
+name = "sequencer_stake_core"
+version = "0.1.0"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
+dependencies = [
+ "borsh 1.8.0",
+ "ed25519-dalek 2.2.0",
+ "lee_core",
+ "serde",
 ]
 
 [[package]]
@@ -10685,17 +11435,7 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a84f14a19e9a014bb9f4512488d9829a68e04ecabffb0f9904cd1ace94598177"
 dependencies = [
- "base16ct 0.2.0",
- "serde",
-]
-
-[[package]]
-name = "serdect"
-version = "0.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66cf8fedced2fcf12406bcb34223dffb92eaf34908ede12fed414c82b7f00b3e"
-dependencies = [
- "base16ct 1.0.0",
+ "base16ct",
  "serde",
 ]
 
@@ -10786,17 +11526,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sha3"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
-dependencies = [
- "digest 0.11.3",
- "keccak 0.2.1",
- "sponge-cursor",
-]
-
-[[package]]
 name = "sha3-asm"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10852,10 +11581,6 @@ name = "signature"
 version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
-dependencies = [
- "digest 0.11.3",
- "rand_core 0.10.1",
-]
 
 [[package]]
 name = "simba"
@@ -10964,48 +11689,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spel-framework"
-version = "0.7.0"
-source = "git+https://github.com/logos-co/spel.git?tag=v0.7.0#4107dcb14ec0eb64e9e80a9691a3df0b9acd3c2b"
-dependencies = [
- "borsh 1.8.0",
- "lee_core",
- "serde_json",
- "spel-framework-core",
- "spel-framework-macros",
-]
-
-[[package]]
-name = "spel-framework-core"
-version = "0.7.0"
-source = "git+https://github.com/logos-co/spel.git?tag=v0.7.0#4107dcb14ec0eb64e9e80a9691a3df0b9acd3c2b"
-dependencies = [
- "base58",
- "borsh 1.8.0",
- "lee_core",
- "proc-macro2",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syn 2.0.119",
- "thiserror 1.0.69",
- "toml 0.8.23",
-]
-
-[[package]]
-name = "spel-framework-macros"
-version = "0.7.0"
-source = "git+https://github.com/logos-co/spel.git?tag=v0.7.0#4107dcb14ec0eb64e9e80a9691a3df0b9acd3c2b"
-dependencies = [
- "proc-macro2",
- "quote",
- "serde_json",
- "sha2 0.10.9",
- "spel-framework-core",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11039,12 +11722,6 @@ dependencies = [
  "base64ct",
  "der 0.8.1",
 ]
-
-[[package]]
-name = "sponge-cursor"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
 
 [[package]]
 name = "spongefish"
@@ -11273,6 +11950,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "system-configuration"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "501336eb7ba9e417300a6a0fa985721065467aa83a6dcf0422a8e43e4c0328fa"
+dependencies = [
+ "bitflags 2.13.1",
+ "core-foundation 0.10.1",
+ "system-configuration-sys",
+]
+
+[[package]]
 name = "system-configuration-sys"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11285,13 +11973,25 @@ dependencies = [
 [[package]]
 name = "system_accounts"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
  "bridge_core",
  "clock_core",
- "faucet_core",
+ "fee_core",
  "lee_core",
  "programs",
+ "sequencer_stake_core",
+]
+
+[[package]]
+name = "system_upgrader_core"
+version = "0.1.0"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
+dependencies = [
+ "borsh 1.8.0",
+ "lee_core",
+ "sequencer_stake_core",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -11364,14 +12064,16 @@ dependencies = [
 [[package]]
 name = "testnet_initial_state"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
+ "borsh 1.8.0",
  "key_protocol",
  "lee",
  "lee_core",
  "programs",
  "serde",
  "system_accounts",
+ "system_upgrader_core",
 ]
 
 [[package]]
@@ -11509,10 +12211,11 @@ checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
 [[package]]
 name = "token_core"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/lez-programs.git?rev=1a549ea9ef0044ca08f8b4926b85b28bdaf93010#1a549ea9ef0044ca08f8b4926b85b28bdaf93010"
 dependencies = [
  "borsh 1.8.0",
  "lee_core",
+ "risc0-zkvm",
  "serde",
 ]
 
@@ -11752,6 +12455,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tonic-types"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73ab1b02061f83d519bba3caa167f88f261ef05720ab8ebc954ade70de3348e8"
+dependencies = [
+ "prost 0.14.4",
+ "prost-types 0.14.4",
+ "tonic",
+]
+
+[[package]]
 name = "tower"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11913,7 +12627,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ac28f2d093c6c477eaa76b23525478f38de514fa9aeb1285738d4b97a9552fc"
 dependencies = [
  "js-sys",
- "opentelemetry",
+ "opentelemetry 0.31.0",
+ "smallvec",
+ "tracing",
+ "tracing-core",
+ "tracing-subscriber 0.3.23",
+ "web-time",
+]
+
+[[package]]
+name = "tracing-opentelemetry"
+version = "0.33.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "adbc64cba7137545b8044cb1fe9814f7aacf3c6b5f9b45be8bb5db538befdb26"
+dependencies = [
+ "js-sys",
+ "opentelemetry 0.32.0",
  "smallvec",
  "tracing",
  "tracing-core",
@@ -11950,12 +12679,15 @@ dependencies = [
  "nu-ansi-term",
  "once_cell",
  "regex-automata",
+ "serde",
+ "serde_json",
  "sharded-slab",
  "smallvec",
  "thread_local",
  "tracing",
  "tracing-core",
  "tracing-log",
+ "tracing-serde",
 ]
 
 [[package]]
@@ -12200,7 +12932,19 @@ dependencies = [
  "indexmap 2.14.0",
  "serde",
  "serde_json",
- "utoipa-gen",
+ "utoipa-gen 4.3.1",
+]
+
+[[package]]
+name = "utoipa"
+version = "6.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8765fe27aeff71012a3f90fa474cf1df863a7d0dd81ed25de4e63fff2544994f"
+dependencies = [
+ "indexmap 2.14.0",
+ "serde",
+ "serde_json",
+ "utoipa-gen 6.0.1",
 ]
 
 [[package]]
@@ -12213,6 +12957,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "utoipa-gen"
+version = "6.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d935f1c83fdf8b88f09bbe050d0cea78ea4afee6d7b0317403228c1200b2c8ab"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -12263,16 +13018,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
-name = "vault_core"
-version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
-dependencies = [
- "lee_core",
- "risc0-zkvm",
- "serde",
-]
-
-[[package]]
 name = "vcpkg"
 version = "0.2.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12297,20 +13042,19 @@ dependencies = [
 [[package]]
 name = "wallet"
 version = "0.1.0"
-source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.2.4#47eba256479f6f785acbd138834340703cd03401"
+source = "git+https://github.com/logos-blockchain/logos-execution-zone.git?tag=v0.4.1#347821138182b9daf09b5a8472ef003d959f51b2"
 dependencies = [
- "amm_core",
+ "aes-gcm",
  "anyhow",
- "associated_token_account_core",
+ "argon2",
  "async-stream",
- "authenticated_transfer_core",
- "base58",
  "bip39",
+ "borsh 1.8.0",
  "bridge_core",
  "clap",
  "common 0.1.0",
  "derive_more",
- "env_logger",
+ "fee_core",
  "futures",
  "hex",
  "humantime",
@@ -12318,25 +13062,28 @@ dependencies = [
  "indicatif",
  "itertools 0.14.0",
  "key_protocol",
- "keycard_wallet",
  "lee",
  "lee_core",
- "log",
+ "logging",
  "optfield",
+ "program_loader_core",
  "programs",
  "rand 0.8.7",
+ "risc0-binfmt",
+ "risc0-zkos-v1compat",
  "rpassword",
+ "sequencer_service_protocol",
  "sequencer_service_rpc",
+ "sequencer_stake_core",
  "serde",
  "serde_json",
- "sha2 0.10.9",
  "system_accounts",
+ "tempfile",
  "testnet_initial_state",
  "thiserror 2.0.19",
- "token_core",
  "tokio",
+ "tracing",
  "url",
- "vault_core",
  "zeroize",
 ]
 
@@ -12366,9 +13113,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen"
-version = "0.2.126"
+version = "0.2.108"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b067c0c11094aef6b7a801c1e34a26affafdf3d051dba08456b868789aaf9a4"
+checksum = "64024a30ec1e37399cf85a7ffefebdb72205ca1c972291c51512360d90bd8566"
 dependencies = [
  "cfg-if",
  "once_cell",
@@ -12380,19 +13127,23 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-futures"
-version = "0.4.76"
+version = "0.4.58"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c62df1340f32221cb9c54d6a27b030e3dba64361d4a95bed55f9aacb44da291d"
+checksum = "70a6e77fd0ae8029c9ea0063f87c46fde723e7d887703d74ad2616d792e51e6f"
 dependencies = [
+ "cfg-if",
+ "futures-util",
  "js-sys",
+ "once_cell",
  "wasm-bindgen",
+ "web-sys",
 ]
 
 [[package]]
 name = "wasm-bindgen-macro"
-version = "0.2.126"
+version = "0.2.108"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "167ce5e579f6bcf889c4f7175a8a5a585de84e8ff93976ce393efa5f2837aab1"
+checksum = "008b239d9c740232e71bd39e8ef6429d27097518b6b30bdf9086833bd5b6d608"
 dependencies = [
  "quote",
  "wasm-bindgen-macro-support",
@@ -12400,9 +13151,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-macro-support"
-version = "0.2.126"
+version = "0.2.108"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3997c7839262f4ef12cf90b818d6340c18e80f263f1a94bf157d0ec4420380e"
+checksum = "5256bae2d58f54820e6490f9839c49780dff84c65aeab9e772f15d5f0e913a55"
 dependencies = [
  "bumpalo",
  "proc-macro2",
@@ -12413,9 +13164,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-shared"
-version = "0.2.126"
+version = "0.2.108"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc1b4cb0cc549fcf58d7dfc081778139b3d283a081644e833e84682ad71cea24"
+checksum = "1f01b580c9ac74c8d8f0c0e4afb04eeef2acf145458e52c03845ee9cd23e3d12"
 dependencies = [
  "unicode-ident",
 ]
@@ -12449,9 +13200,9 @@ dependencies = [
 
 [[package]]
 name = "web-sys"
-version = "0.3.103"
+version = "0.3.85"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8622dcb61c0bcc9fffa6938bed81210af2da9a7e4a1a834b2e37a59b6dfb6141"
+checksum = "312e32e551d92129218ea9a2452120f4aabc03529ef03e4d0d82fb2780608598"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
@@ -12878,18 +13629,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
-name = "wnaf"
-version = "0.14.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "795ca18b3fdb5e62bf982199278341ddcf7ebf7d32e25e212ad05d496e95f6fa"
-dependencies = [
- "ff 0.14.0",
- "group 0.14.0",
- "hybrid-array",
- "primefield",
-]
-
-[[package]]
 name = "writeable"
 version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12907,7 +13646,7 @@ dependencies = [
  "log",
  "pharos",
  "rustc_version 0.4.1",
- "send_wrapper",
+ "send_wrapper 0.6.0",
  "thiserror 2.0.19",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -12929,7 +13668,7 @@ version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c7e468321c81fb07fa7f4c636c3972b9100f0346e5b6a9f2bd0603a52f7ed277"
 dependencies = [
- "curve25519-dalek",
+ "curve25519-dalek 4.1.3",
  "rand_core 0.6.4",
  "serde",
  "zeroize",
@@ -12940,6 +13679,23 @@ name = "x509-parser"
 version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4569f339c0c402346d4a75a9e39cf8dad310e287eef1ff56d4c68e5067f53460"
+dependencies = [
+ "asn1-rs",
+ "data-encoding",
+ "der-parser",
+ "lazy_static",
+ "nom 7.1.3",
+ "oid-registry",
+ "rusticata-macros",
+ "thiserror 2.0.19",
+ "time",
+]
+
+[[package]]
+name = "x509-parser"
+version = "0.18.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d43b0f71ce057da06bc0851b23ee24f3f86190b07203dd8f567d0b706a185202"
 dependencies = [
  "asn1-rs",
  "data-encoding",
@@ -13027,6 +13783,12 @@ checksum = "e17bb3549cc1321ae1296b9cdc2698e2b6cb1992adfa19a8c72e5b7a738f44cd"
 dependencies = [
  "time",
 ]
+
+[[package]]
+name = "yasna"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b5f6765e852b9b4dc8e2a76843e4d64d1cea8e79bcde0b6901aea8e7c7f08282"
 
 [[package]]
 name = "yoke"

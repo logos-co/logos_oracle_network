@@ -4,32 +4,12 @@ use std::time::Duration;
 use anyhow::{anyhow, Context};
 use tracing::{debug, info};
 // third-party: lez
-use spel_framework::prelude::ProgramId;
-use wallet::WalletCore;
+use lee_core::account::AccountId;
+use oracle_register_client::{OracleRegisterClient, RegisterState, Wallet};
 // internal
-use oracle_register_client::{OracleRegisterClient, RegisterState as OracleRegisterState, RegisterState};
 use tokio::sync::RwLock;
 use common::{run_lez, RegisterContractInfo};
 use crate::mtree::TreeSnapshot;
-/*
-pub async fn fetch_registered(rc_info: &RegisterContractInfo) -> anyhow::Result<Vec<[u8; 32]>> {
-
-    let wallet_core = WalletCore::from_env().context("Getting wallet accounts from env")?;
-    let oracle_register_program_id = ProgramId::from(rc_info.oracle_register_program_id);
-    let client = OracleRegisterClient::new(&wallet_core, oracle_register_program_id);
-
-    // debug!("Fetching oracle register state...");
-    // debug!("client program id: {:?}", client.program_id);
-    let register_state = client
-        .fetch_register::<OracleRegisterState>()
-        .await
-        .map_err(|err| anyhow!("{}", err))?;
-
-    // debug!("register store fetched...");
-
-    Ok(register_state.registered.to_vec())
-}
-*/
 
 pub async fn fetch_oracle_register_state(rc_info: &RegisterContractInfo) -> anyhow::Result<RegisterState> {
     // LEZ calls are not Send - see run_lez doc
@@ -39,20 +19,17 @@ pub async fn fetch_oracle_register_state(rc_info: &RegisterContractInfo) -> anyh
 
 async fn fetch_oracle_register_state_(rc_info: &RegisterContractInfo) -> anyhow::Result<RegisterState> {
 
-    let wallet_core = WalletCore::from_env().await.context("Getting wallet accounts from env")?;
-    let oracle_register_program_id = ProgramId::from(rc_info.oracle_register_program_id);
-    let client = OracleRegisterClient::new(&wallet_core, oracle_register_program_id);
+    let wallet = Wallet::from_env().context("Getting wallet accounts from env")?;
+    let client = OracleRegisterClient::new(
+        &wallet,
+        AccountId::new(rc_info.oracle_register_program),
+        AccountId::new(rc_info.fee_payer),
+    );
 
-    // debug!("Fetching oracle register state...");
-    // debug!("client program id: {:?}", client.program_id);
-    let register_state = client
-        .fetch_register::<OracleRegisterState>()
-        .await
-        .map_err(|err| anyhow!("{}", err))?;
-
-    // debug!("register store fetched...");
-
-    Ok(register_state)
+    client
+        .fetch_register_state()
+        .await?
+        .ok_or_else(|| anyhow!("oracle_register contract not initialized"))
 }
 
 pub async fn merkle_tree_roots_poll(rc_info: &RegisterContractInfo, merkle_tree_roots: Arc<RwLock<VecDeque<TreeSnapshot>>>, max_capacity: usize, poll_interval: Duration) -> anyhow::Result<()> {

@@ -1,3 +1,11 @@
-[program]
-idl = "oracle_register-idl.json"
-binary = "methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin"
+# oracle_register: a spel project. Paths are relative to this file.
+#
+# `address` is the program's header account, which `spel deploy` prints. It isn't derivable
+# from the binary, and every deploy creates a new one; `spel deploy` records it here, and
+# `spel upgrade` keeps it.
+
+[programs.oracle_register]
+address = "6AewyLmwfj9SuEkN65UHTAdP1JMDM2obcuXLbwGiE7ju"
+idl    = "oracle_register-idl.json"
+binary = "guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_register.bin"
+core   = "oracle_register_core"

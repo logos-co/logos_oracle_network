@@ -1,64 +1,17 @@
 {
-  "version": "0.1.0",
+  "version": "2",
   "name": "oracle_prices",
-  "instructions": [
+  "messages": [
     {
-      "name": "initialize",
-      "accounts": [
-        {
-          "name": "oracle_prices_account",
-          "writable": true,
-          "signer": false,
-          "init": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": "oracle_prices"
-              }
-            ]
-          }
-        }
-      ],
-      "args": []
+      "name": "Initialize",
+      "tag": 0,
+      "docs": "Create the registry. Sent to the registry PDA (seed `REGISTRY_SEED`)."
     },
     {
-      "name": "initialize_feed",
-      "accounts": [
-        {
-          "name": "oracle_prices_account",
-          "writable": true,
-          "signer": false,
-          "init": false,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": "oracle_prices"
-              }
-            ]
-          }
-        },
-        {
-          "name": "feed_price",
-          "writable": true,
-          "signer": false,
-          "init": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": "oracle_prices__"
-              },
-              {
-                "kind": "arg",
-                "path": "feed_id"
-              }
-            ]
-          }
-        }
-      ],
-      "args": [
+      "name": "InitializeFeed",
+      "tag": 1,
+      "docs": "Initialize a price feed (to receive attestations from indexers). Sent to the registry,\nwhich records `feed_id` and creates the feed PDA (declare the feed actor too).",
+      "fields": [
         {
           "name": "feed_id",
           "type": {
@@ -71,34 +24,26 @@
       ]
     },
     {
-      "name": "submit_attestation",
-      "accounts": [
+      "name": "CreateFeed",
+      "tag": 2,
+      "docs": "Internal: sent by the registry to a new feed PDA. Refused from anyone else.",
+      "fields": [
         {
-          "name": "feed_price",
-          "writable": true,
-          "signer": false,
-          "init": false,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": "oracle_prices__"
-              },
-              {
-                "kind": "arg",
-                "path": "feed_id"
-              }
+          "name": "feed_id",
+          "type": {
+            "array": [
+              "u8",
+              32
             ]
           }
-        },
-        {
-          "name": "clock",
-          "writable": false,
-          "signer": false,
-          "init": false
         }
-      ],
-      "args": [
+      ]
+    },
+    {
+      "name": "SubmitAttestation",
+      "tag": 3,
+      "docs": "Submit an attestation to a price feed and store it as a PENDING AttestedPrice. Sent to the\nfeed PDA (declare the clock actor too: the feed reads the block id from it).\nNote: the previous pending attestation (if any) is finalized if its dispute window is over",
+      "fields": [
         {
           "name": "feed_id",
           "type": {
@@ -164,34 +109,10 @@
       ]
     },
     {
-      "name": "finalize_attestation",
-      "accounts": [
-        {
-          "name": "feed_price",
-          "writable": true,
-          "signer": false,
-          "init": false,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": "oracle_prices__"
-              },
-              {
-                "kind": "arg",
-                "path": "feed_id"
-              }
-            ]
-          }
-        },
-        {
-          "name": "clock",
-          "writable": false,
-          "signer": false,
-          "init": false
-        }
-      ],
-      "args": [
+      "name": "FinalizeAttestation",
+      "tag": 4,
+      "docs": "Finalize the pending attestation of a price feed (once its dispute window is over). Sent\nto the feed PDA (declare the clock actor too). Anyone can call this.",
+      "fields": [
         {
           "name": "feed_id",
           "type": {
@@ -208,111 +129,8 @@
       ]
     }
   ],
-  "accounts": [
-    {
-      "name": "OraclePricesState",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "feeds",
-            "type": {
-              "vec": {
-                "array": [
-                  "u8",
-                  32
-                ]
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "name": "AttestedPrice",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "feed_id",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
-          },
-          {
-            "name": "price",
-            "type": "u64"
-          },
-          {
-            "name": "decimals",
-            "type": "u32"
-          },
-          {
-            "name": "round",
-            "type": "u64"
-          },
-          {
-            "name": "confidence",
-            "type": "u64"
-          },
-          {
-            "name": "status",
-            "type": {
-              "defined": "AttestationStatus"
-            }
-          },
-          {
-            "name": "set_hash",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
-          },
-          {
-            "name": "proposer_id",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
-          },
-          {
-            "name": "written_at",
-            "type": "u64"
-          }
-        ]
-      }
-    },
-    {
-      "name": "FeedState",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "pending",
-            "type": {
-              "option": {
-                "defined": "AttestedPrice"
-              }
-            }
-          },
-          {
-            "name": "last_final",
-            "type": {
-              "option": {
-                "defined": "AttestedPrice"
-              }
-            }
-          }
-        ]
-      }
-    }
+  "state_types": [
+    "OraclePricesState"
   ],
   "types": [
     {
@@ -330,6 +148,163 @@
         },
         {
           "name": "Voided"
+        }
+      ]
+    },
+    {
+      "name": "AttestedPrice",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "feed_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "decimals",
+          "type": "u32"
+        },
+        {
+          "name": "round",
+          "type": "u64"
+        },
+        {
+          "name": "confidence",
+          "type": "u64"
+        },
+        {
+          "name": "status",
+          "type": {
+            "defined": "AttestationStatus"
+          }
+        },
+        {
+          "name": "set_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "proposer_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "written_at",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "FeedState",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "feed_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "pending",
+          "type": {
+            "option": {
+              "defined": "AttestedPrice"
+            }
+          }
+        },
+        {
+          "name": "last_final",
+          "type": {
+            "option": {
+              "defined": "AttestedPrice"
+            }
+          }
+        },
+        {
+          "name": "in_flight",
+          "type": {
+            "option": {
+              "defined": "InFlightOp"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "InFlightOp",
+      "kind": "enum",
+      "variants": [
+        {
+          "name": "Submit",
+          "fields": [
+            {
+              "name": "0",
+              "type": {
+                "defined": "AttestedPrice"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Finalize",
+          "fields": [
+            {
+              "name": "round",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OraclePricesState",
+      "kind": "enum",
+      "variants": [
+        {
+          "name": "Registry",
+          "fields": [
+            {
+              "name": "feeds",
+              "type": {
+                "vec": {
+                  "array": [
+                    "u8",
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Feed",
+          "fields": [
+            {
+              "name": "0",
+              "type": {
+                "defined": "FeedState"
+              }
+            }
+          ]
         }
       ]
     }

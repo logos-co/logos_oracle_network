@@ -3,35 +3,29 @@ name = "oracle_register_client"
 version = "0.1.0"
 edition = "2024"
 
+# Hand-written client for the oracle_register actor program (spel v0.8 has no client generator).
+
 [dependencies]
-# spel-framework = { git = "https://github.com/logos-co/spel.git", branch = "main" }
-nssa_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.4", package = "lee_core" }
-# risc0-zkvm = { version = "=3.0.5", features = ["std", "getrandom"] }
-# oracle_register_core = { path = "../../oracle_register_core" }
-serde = { version = "1.0", features = ["derive"] }
+lee_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1", features = ["host"] }
+common = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1" }
+wallet = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1" }
+sequencer_service_rpc = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1", features = ["client"] }
+# The LEZ token program (lez-programs, same revision as oracle_register_program)
+token_core = { git = "https://github.com/logos-blockchain/lez-programs.git", rev = "1a549ea9ef0044ca08f8b4926b85b28bdaf93010" }
+oracle_register_core = { path = "../oracle_register/oracle_register_core" }
+oracle_register_program = { path = "../oracle_register/oracle_register_program" }
 borsh = { version = "1.5", features = ["derive"] }
-tiny-keccak = { version = "2.0.2", features = ["keccak"] }
-
-
-nssa        = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.4", package = "lee" }
-common      = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.4" }
-sequencer_service_rpc = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.4", features = ["client"] }
-wallet      = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.4" }
-hex         = "0.4"
-spel-framework = { git = "https://github.com/logos-co/spel.git", tag = "v0.7.0" }
-spel-framework-core = { git = "https://github.com/logos-co/spel.git", tag = "v0.7.0" }
-tokio       = { version = "1", features = ["rt-multi-thread"] }
 anyhow = "1.0.104"
 
-oracle_register_core = { path = "../oracle_register/oracle_register_core" }
 [features]
-# e2e tests require a running Logos blockchain (LEZ sequencer)
+# e2e tests require a running Logos blockchain (LEZ v0.4.1 sequencer)
 e2e_lbc = []
 
 [dev-dependencies]
-e2e_utils = { path = "../e2e_utils" }
-token_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.2.4" }
-tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time"] }
 serial_test = "3"
-tempfile = "3"
+rand = "0.8"
+hex = "0.4"
+toml = "0.8"
 tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

@@ -1,124 +1,166 @@
-use anyhow::anyhow;
-use clock_core::CLOCK_01_PROGRAM_ACCOUNT_ID;
-use e2e_utils::{deploy_contract, init_wallet, last_block_id, setup_test_tracing, wait_for_block, wait_for_tx};
-use oracle_prices_client::{compute_feed_price_pda, compute_oracle_prices_account_pda,
-                           InitializeAccounts, InitializeFeedAccounts, OraclePricesClient,
-                           SubmitAttestationAccounts, FinalizeAttestationAccounts};
-use oracle_prices_core::{AttestationStatus, FeedState, DISPUTE_WINDOW_BLOCKS};
-use rand::Rng;
+//! End-to-end test of the oracle_prices program on a running LEZ v0.4.1 sequencer.
+//!
+//! Setup (manual):
+//! - `LEE_WALLET_HOME_DIR` (and `LEE_WALLET_PASSWORD` for an encrypted wallet): the wallet
+//!   used to send, as for `spel`;
+//! - `ORACLE_PRICES_FEE_PAYER`: a funded public account of that wallet (base58 id);
+//! - the program deployed (`cd oracle_prices && make build deploy FEE_PAYER=...`), its address
+//!   in `ORACLE_PRICES_PROGRAM`, else read from `oracle_prices/spel.toml`.
+//!
+//! Run: `RUST_LOG=info cargo test --features e2e_lbc --test e2e -- --nocapture`
+
+use std::str::FromStr as _;
+
+use anyhow::{Context as _, anyhow};
+use lee_core::account::AccountId;
+use oracle_prices_client::{AttestationSubmission, OraclePricesClient, Wallet};
+use oracle_prices_core::{AttestationStatus, DISPUTE_WINDOW_BLOCKS};
+use rand::Rng as _;
 use serial_test::serial;
-use tempfile::tempdir;
 use tracing::info;
 
-const ORACLE_PRICES_BIN: &str = "../oracle_prices/methods/guest/target/riscv32im-risc0-zkvm-elf/docker/oracle_prices.bin";
+const SPEL_TOML: &str = "../oracle_prices/spel.toml";
 
 /// Price decimals (same as oracle_node common::PRICE_OBSERVATION_DECIMAL)
 const PRICE_DECIMALS: u32 = 6;
 
+fn setup_test_tracing() {
+    let _ = tracing_subscriber::fmt()
+        .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+        .with_test_writer()
+        .try_init();
+}
+
+/// The program address: `ORACLE_PRICES_PROGRAM`, else `address` in oracle_prices/spel.toml.
+fn program_address() -> anyhow::Result<AccountId> {
+    let raw = match std::env::var("ORACLE_PRICES_PROGRAM") {
+        Ok(raw) => raw,
+        Err(_) => {
+            let spel_toml: toml::Table = std::fs::read_to_string(SPEL_TOML)
+                .with_context(|| format!("reading {SPEL_TOML}"))?
+                .parse()?;
+            spel_toml["programs"]["oracle_prices"]
+                .get("address")
+                .and_then(|a| a.as_str())
+                .ok_or_else(|| {
+                    anyhow!("no address in {SPEL_TOML}: deploy first or set ORACLE_PRICES_PROGRAM")
+                })?
+                .to_string()
+        }
+    };
+    AccountId::from_str(&raw).map_err(|e| anyhow!("program address {raw}: {e:?}"))
+}
+
+fn fee_payer() -> anyhow::Result<AccountId> {
+    let raw = std::env::var("ORACLE_PRICES_FEE_PAYER")
+        .context("ORACLE_PRICES_FEE_PAYER: a funded public account of the wallet")?;
+    AccountId::from_str(&raw).map_err(|e| anyhow!("fee payer {raw}: {e:?}"))
+}
+
 #[tokio::test]
 #[serial]
-#[cfg_attr(not(feature = "e2e_lbc"), ignore = "requires a running Logos blockchain (enable feature e2e_lbc)")]
+#[cfg_attr(
+    not(feature = "e2e_lbc"),
+    ignore = "requires a running Logos blockchain (enable feature e2e_lbc)"
+)]
 async fn test_e2e_oracle_prices() -> anyhow::Result<()> {
     setup_test_tracing();
 
-    let wallet_storage_folder = tempdir()?;
-    let wallet_core = init_wallet(wallet_storage_folder.path()).await?;
-
-    info!("Reading oracle_prices bin: {}", ORACLE_PRICES_BIN);
-    let oracle_prices_program = deploy_contract(&wallet_core, ORACLE_PRICES_BIN, "oracle prices").await?;
-    info!("oracle prices program id: {:?}", oracle_prices_program.id());
-
-    let client = OraclePricesClient::new(&wallet_core, oracle_prices_program.id());
-    let oracle_prices_account = compute_oracle_prices_account_pda(&oracle_prices_program.id());
+    let wallet = Wallet::from_env().context("opening the wallet (LEE_WALLET_HOME_DIR)")?;
+    let program = program_address()?;
+    info!("oracle prices program: {program}");
+    let client = OraclePricesClient::new(&wallet, program, fee_payer()?);
 
     // Initialize (only once, contract state is kept across test runs)
-    // Note: OraclePricesState is { feeds: Vec<[u8; 32]> } (same borsh layout as Vec<[u8; 32]>)
-    if client.fetch_oracle_prices_account::<Vec<[u8; 32]>>().await.is_err() {
+    if client.fetch_registry().await?.is_none() {
         info!("Oracle prices not initialized, doing it now...");
-        let tx_hash = client.initialize(InitializeAccounts { oracle_prices_account }).await
-            .map_err(|e| anyhow!(e))?;
-        info!("Waiting for transaction (initialize) to end...");
-        wait_for_tx(&wallet_core, &tx_hash, 3).await?;
+        let hash = client.initialize().await?;
+        client.wait_for_tx(hash).await?;
     } else {
         info!("Oracle prices contract already initialized...");
     }
+    assert!(client.fetch_registry().await?.is_some());
 
     // Random feed_id: the contract keeps every initialized feed (test can be run multiple times)
     let feed_id: [u8; 32] = rand::thread_rng().r#gen();
     info!("feed_id: {}", hex::encode(feed_id));
-    let feed_price = compute_feed_price_pda(&oracle_prices_program.id(), &feed_id);
+    let hash = client.initialize_feed(feed_id).await?;
+    client.wait_for_tx(hash).await?;
+    let feeds = client
+        .fetch_registry()
+        .await?
+        .ok_or(anyhow!("no registry"))?;
+    assert!(feeds.contains(&feed_id));
+    let feed = client
+        .fetch_feed_state(&feed_id)
+        .await?
+        .ok_or(anyhow!("feed not created"))?;
+    assert_eq!(feed.feed_id, feed_id);
+    assert!(feed.pending.is_none() && feed.last_final.is_none());
 
-    let tx_hash = client.initialize_feed(InitializeFeedAccounts { oracle_prices_account, feed_price }, feed_id).await
-        .map_err(|e| anyhow!(e))?;
-    info!("Waiting for transaction (initialize feed) to end...");
-    wait_for_tx(&wallet_core, &tx_hash, 3).await?;
-
-    let round: u64 = 42;
-    let price: u64 = 3_000_000_000;
-    let confidence: u64 = 1_500;
-    let set_hash: [u8; 32] = [3; 32];
-    let proposer_oracle_id: [u8; 32] = [1; 32];
-    let decimals = PRICE_DECIMALS;
-    let block_before = last_block_id(&wallet_core).await?;
-    let tx_hash = client.submit_attestation(
-        SubmitAttestationAccounts { feed_price, clock: CLOCK_01_PROGRAM_ACCOUNT_ID },
+    let submission = AttestationSubmission {
         feed_id,
-        round,
-        price,
-        confidence,
-        set_hash,
-        proposer_oracle_id,
-        [2; 32], // proposer_channel_id
-        0, // proposer_leaf_index
-        vec![], // proposer_membership_proof
-        decimals,
-    ).await
-        .map_err(|e| anyhow!(e))?;
-    info!("Waiting for transaction (submit attestation) to end...");
-    wait_for_tx(&wallet_core, &tx_hash, 3).await?;
-    let block_after = last_block_id(&wallet_core).await?;
+        round: 42,
+        price: 3_000_000_000,
+        confidence: 1_500,
+        set_hash: [3; 32],
+        proposer_oracle_id: [1; 32],
+        proposer_channel_id: [2; 32],
+        proposer_leaf_index: 0,
+        proposer_membership_proof: vec![],
+        decimals: PRICE_DECIMALS,
+    };
+    let block_before = client.last_block_id().await?;
+    let hash = client.submit_attestation(submission.clone()).await?;
+    let block_after = client.wait_for_tx(hash).await?;
 
-    let feed_state: FeedState = client.fetch_feed_price(&feed_id).await
-        .map_err(|e| anyhow!(e))?;
-    info!("feed state: {:?}", feed_state);
-    assert!(feed_state.last_final.is_none());
-    let attested_price = feed_state.pending.ok_or(anyhow!("No pending attestation"))?;
-    assert_eq!(attested_price.feed_id, feed_id);
-    assert_eq!(attested_price.price, price);
-    assert_eq!(attested_price.decimals, decimals);
-    assert_eq!(attested_price.round, round);
-    assert_eq!(attested_price.confidence, confidence);
-    assert_eq!(attested_price.status, AttestationStatus::Pending);
-    assert_eq!(attested_price.set_hash, set_hash);
-    assert_eq!(attested_price.proposer_id, proposer_oracle_id);
-    // written_at is the block id read by the contract from the clock account
+    let feed = client
+        .fetch_feed_state(&feed_id)
+        .await?
+        .ok_or(anyhow!("feed disappeared"))?;
+    info!("feed state: {feed:?}");
+    assert!(feed.in_flight.is_none());
+    assert!(feed.last_final.is_none());
+    let attested = feed.pending.ok_or(anyhow!("No pending attestation"))?;
+    assert_eq!(attested.feed_id, feed_id);
+    assert_eq!(attested.price, submission.price);
+    assert_eq!(attested.decimals, submission.decimals);
+    assert_eq!(attested.round, submission.round);
+    assert_eq!(attested.confidence, submission.confidence);
+    assert_eq!(attested.status, AttestationStatus::Pending);
+    assert_eq!(attested.set_hash, submission.set_hash);
+    assert_eq!(attested.proposer_id, submission.proposer_oracle_id);
+    // written_at is the block id the feed read from the clock (the previous block's)
     assert!(
-        (block_before..=block_after).contains(&attested_price.written_at),
-        "written_at {} not in [{}, {}]", attested_price.written_at, block_before, block_after
+        (block_before.saturating_sub(1)..=block_after).contains(&attested.written_at),
+        "written_at {} not in [{}, {}]",
+        attested.written_at,
+        block_before.saturating_sub(1),
+        block_after
     );
 
-    // Finalize once the dispute window is over
-    // Note: an early finalize is rejected by the contract (tested in oracle_prices_core unit tests)
+    // Finalize once the dispute window is over (the clock lags one block behind inclusion)
+    // Note: an early finalize is rejected by the program (see oracle_prices_program unit tests)
     info!("Waiting for dispute window to end...");
-    wait_for_block(&wallet_core, attested_price.written_at + DISPUTE_WINDOW_BLOCKS).await?;
-    let tx_hash = client.finalize_attestation(
-        FinalizeAttestationAccounts { feed_price, clock: CLOCK_01_PROGRAM_ACCOUNT_ID },
-        feed_id,
-        round,
-    ).await
-        .map_err(|e| anyhow!(e))?;
-    info!("Waiting for transaction (finalize attestation) to end...");
-    wait_for_tx(&wallet_core, &tx_hash, 3).await?;
+    client
+        .wait_for_block(attested.written_at + DISPUTE_WINDOW_BLOCKS + 1)
+        .await?;
+    let hash = client
+        .finalize_attestation(feed_id, submission.round)
+        .await?;
+    client.wait_for_tx(hash).await?;
 
-    let feed_state: FeedState = client.fetch_feed_price(&feed_id).await
-        .map_err(|e| anyhow!(e))?;
-    info!("feed state: {:?}", feed_state);
-    assert!(feed_state.pending.is_none());
-    let final_price = feed_state.last_final.ok_or(anyhow!("No final attestation"))?;
+    let feed = client
+        .fetch_feed_state(&feed_id)
+        .await?
+        .ok_or(anyhow!("feed disappeared"))?;
+    info!("feed state: {feed:?}");
+    assert!(feed.pending.is_none());
+    let final_price = feed.last_final.ok_or(anyhow!("No final attestation"))?;
     assert_eq!(final_price.status, AttestationStatus::Final);
-    assert_eq!(final_price.round, round);
-    assert_eq!(final_price.price, price);
-    assert_eq!(final_price.written_at, attested_price.written_at);
+    assert_eq!(final_price.round, submission.round);
+    assert_eq!(final_price.price, submission.price);
+    assert_eq!(final_price.written_at, attested.written_at);
 
     Ok(())
 }

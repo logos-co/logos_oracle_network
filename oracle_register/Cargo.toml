@@ -1,12 +1,5 @@
 [workspace]
-members = [
-    "oracle_register_core",
-    "oracle_register_ffi",
-    "methods",
-    "examples",
-    "oracle_helper_1",
-]
-exclude = [
-    "methods/guest",
-]
+members = ["oracle_register_core", "oracle_register_program"]
+# The guest builds for the zkVM with its own toolchain: `make build`.
+exclude = ["guest"]
 resolver = "2"
